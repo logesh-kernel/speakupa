@@ -54,6 +54,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Vocal Warm-Up Routine'), findsOneWidget);
+    expect(find.text('Speech Outline Builder'), findsOneWidget);
     expect(find.text('Impromptu Speaking Timer'), findsOneWidget);
 
     await tester.scrollUntilVisible(
@@ -62,7 +63,9 @@ void main() {
     );
     expect(find.text('Speech Readiness Checklist'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.text('Define one core message'), 300);
+    await tester.scrollUntilVisible(find.text('Define one core message'), 200);
+    await tester.ensureVisible(find.text('Define one core message'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Define one core message'));
     await tester.pumpAndSettle();
 

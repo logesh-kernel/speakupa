@@ -5,6 +5,7 @@ import '../data/seed_warmups.dart';
 import '../state/app_state.dart';
 import '../widgets/impromptu_timer_card.dart';
 import '../widgets/warmup_routine_card.dart';
+import 'outline_builder_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key, required this.appState});
@@ -19,10 +20,53 @@ class PracticeScreen extends StatelessWidget {
     final totalCount = appState.checklist.length;
     final progress = appState.checklistProgress;
 
+    final hasOutline = !appState.speechOutline.isEmpty;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
         const WarmupRoutineCard(warmups: seedWarmups),
+        const SizedBox(height: 14),
+        Card(
+          clipBehavior: Clip.antiAlias,
+          child: ListTile(
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 6,
+            ),
+            leading: Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: scheme.primaryContainer,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                Icons.edit_note_rounded,
+                color: scheme.onPrimaryContainer,
+                size: 22,
+              ),
+            ),
+            title: const Text(
+              'Speech Outline Builder',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            subtitle: Text(
+              hasOutline
+                  ? (appState.speechOutline.title.trim().isNotEmpty
+                      ? 'Draft: ${appState.speechOutline.title.trim()}'
+                      : 'Saved draft ready to review')
+                  : 'Plan a Hook, 3 Key Points, and Close',
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => OutlineBuilderScreen(appState: appState),
+                ),
+              );
+            },
+          ),
+        ),
         const SizedBox(height: 16),
         ImpromptuTimerCard(
           prompts: appState.prompts,
