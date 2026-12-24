@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../core/constants/app_constants.dart';
+import '../data/seed_warmups.dart';
 import '../state/app_state.dart';
 import '../widgets/impromptu_timer_card.dart';
+import '../widgets/warmup_routine_card.dart';
 
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key, required this.appState});
@@ -20,6 +22,8 @@ class PracticeScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
       children: [
+        const WarmupRoutineCard(warmups: seedWarmups),
+        const SizedBox(height: 16),
         ImpromptuTimerCard(
           prompts: appState.prompts,
           completedSessions: appState.practiceSessions,

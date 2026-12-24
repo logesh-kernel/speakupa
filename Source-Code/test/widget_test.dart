@@ -53,7 +53,13 @@ void main() {
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Vocal Warm-Up Routine'), findsOneWidget);
     expect(find.text('Impromptu Speaking Timer'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Speech Readiness Checklist'),
+      200,
+    );
     expect(find.text('Speech Readiness Checklist'), findsOneWidget);
 
     await tester.scrollUntilVisible(find.text('Define one core message'), 300);
