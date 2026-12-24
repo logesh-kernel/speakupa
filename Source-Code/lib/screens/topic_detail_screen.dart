@@ -24,6 +24,15 @@ class TopicDetailScreen extends StatelessWidget {
       builder: (context, _) {
         final isStudied = appState.isTopicStudied(topic.id);
         final isBookmarked = appState.isTopicBookmarked(topic.id);
+        final topicIndex = appState.topics.indexWhere((t) => t.id == topic.id);
+        final totalTopics = appState.topics.length;
+        final nextTopic =
+            (topicIndex >= 0 && topicIndex < totalTopics - 1)
+                ? appState.topics[topicIndex + 1]
+                : null;
+        final lessonProgress = (topicIndex >= 0 && totalTopics > 0)
+            ? (topicIndex + 1) / totalTopics
+            : 0.0;
 
         return Scaffold(
           appBar: AppBar(
@@ -45,6 +54,36 @@ class TopicDetailScreen extends StatelessWidget {
           body: ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
             children: [
+              if (topicIndex >= 0) ...[
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Lesson ${topicIndex + 1} of $totalTopics',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      '${(lessonProgress * 100).round()}% through curriculum',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: lessonProgress.clamp(0.0, 1.0),
+                    minHeight: 5,
+                  ),
+                ),
+                const SizedBox(height: 14),
+              ],
               Row(
                 children: [
                   Container(
@@ -185,6 +224,38 @@ class TopicDetailScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              if (nextTopic != null) ...[
+                const SizedBox(height: 16),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: CircleAvatar(
+                      backgroundColor: scheme.primaryContainer,
+                      foregroundColor: scheme.onPrimaryContainer,
+                      child: const Icon(Icons.arrow_forward_rounded, size: 18),
+                    ),
+                    title: const Text(
+                      'Next Lesson',
+                      style: TextStyle(fontSize: 12),
+                    ),
+                    subtitle: Text(
+                      nextTopic.title,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () {
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute<void>(
+                          builder: (_) => TopicDetailScreen(
+                            appState: appState,
+                            topic: nextTopic,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ],
           ),
           bottomNavigationBar: SafeArea(
