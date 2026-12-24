@@ -198,7 +198,8 @@ class _ImpromptuTimerCardState extends State<ImpromptuTimerCard> {
             const SizedBox(height: 14),
             Wrap(
               spacing: 8,
-              children: [30, 45, 60, 90, 120].map((sec) {
+              runSpacing: 8,
+              children: [30, 45, 60, 90, 120, 360].map((sec) {
                 return ChoiceChip(
                   label: Text('${sec}s'),
                   selected: _selectedSeconds == sec,
