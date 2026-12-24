@@ -22,9 +22,16 @@ class TopicCard extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
+    final statusLabel = isStudied ? ', studied' : '';
+    final bookmarkLabel = isBookmarked ? ', bookmarked' : '';
+
+    return Semantics(
+      button: true,
+      label:
+          '${topic.title}, ${topic.category}, ${topic.difficulty}, ${topic.readMinutes} min read$statusLabel$bookmarkLabel',
+      child: Card(
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -110,6 +117,7 @@ class TopicCard extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

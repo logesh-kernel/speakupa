@@ -208,14 +208,18 @@ class _ImpromptuTimerCardState extends State<ImpromptuTimerCard> {
             ),
             const SizedBox(height: 16),
             Center(
-              child: Text(
-                _formatTime(_remainingSeconds),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: _completedThisRound
-                      ? Colors.green.shade600
-                      : scheme.primary,
-                  fontFeatures: const [FontFeature.tabularFigures()],
+              child: Semantics(
+                liveRegion: true,
+                label: 'Timer remaining $_remainingSeconds seconds',
+                child: Text(
+                  _formatTime(_remainingSeconds),
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: _completedThisRound
+                        ? Colors.green.shade600
+                        : scheme.primary,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
             ),

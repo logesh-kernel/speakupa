@@ -132,6 +132,7 @@ class _SearchScreenState extends State<SearchScreen> {
             prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: _query.isNotEmpty
                 ? IconButton(
+                    tooltip: 'Clear search',
                     icon: const Icon(Icons.close_rounded),
                     onPressed: () => _applyQuery(''),
                   )

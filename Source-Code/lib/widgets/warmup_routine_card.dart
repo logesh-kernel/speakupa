@@ -33,8 +33,13 @@ class _WarmupRoutineCardState extends State<WarmupRoutineCard> {
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
-          InkWell(
-            onTap: () => setState(() => _expanded = !_expanded),
+          Semantics(
+            button: true,
+            expanded: _expanded,
+            label:
+                'Vocal Warm-Up Routine, $done of $total completed, tap to ${_expanded ? 'collapse' : 'expand'}',
+            child: InkWell(
+              onTap: () => setState(() => _expanded = !_expanded),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -80,6 +85,7 @@ class _WarmupRoutineCardState extends State<WarmupRoutineCard> {
                 ],
               ),
             ),
+          ),
           ),
           if (_expanded) ...[
             const Divider(height: 1),
