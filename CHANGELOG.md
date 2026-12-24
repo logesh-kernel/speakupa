@@ -15,6 +15,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [8cba0e1] - 2026-12-24 12:45:47 IST
+
+- **Progression**: `6397d8f` --> `1e24079` --> `8cba0e1`
+- **Old Commit Hash**: `6397d8f`
+- **New Commit Hash**: `8cba0e1`
+- **Timestamp (IST)**: `2026-12-24 12:45:47 IST`
+- **Commit Message**: `test(unit): expand unit and widget tests for new features`
+
+### Progression Summary
+Added Source-Code/test/features_test.dart with 4 new unit and widget tests.\nCovers SpeechOutline formatting/persistence, 17 curated speaking examples, TopicDetailScreen progress and Next Lesson navigation, and WarmupRoutineCard step completion.\nVerified with flutter analyze (0 errors/warnings) and flutter test (8/8 tests passing).
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThis new test suite was added in this turn following user approval.
+
+---
+
 ## [6397d8f] - 2026-12-24 12:44:47 IST
 
 - **Progression**: `8e25982` --> `5a9594a` --> `6397d8f`
