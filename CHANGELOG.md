@@ -5,6 +5,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 ---
 
 
+
+## [9dbf742] - 2026-12-24 12:26:50 IST
+
+- **Progression**: `8615696` --> `fa640e7` --> `9dbf742`
+- **Old Commit Hash**: `8615696`
+- **New Commit Hash**: `9dbf742`
+- **Timestamp (IST)**: `2026-12-24 12:26:50 IST`
+- **Commit Message**: `feat(learn): add difficulty filter chips to Learn screen`
+
+### Progression Summary
+Added horizontal difficulty FilterChips (All, Beginner, Intermediate, Advanced) to LearnScreen.\nUpdated lesson filtering to combine both category and difficulty selections.\nAdded a Clear filters button when filters are active and an EmptyState fallback when no lessons match.
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThese LearnScreen filter updates were applied in this turn following user approval.
+
+---
+
 ## [8615696] - 2026-12-24 12:25:23 IST
 
 - **Progression**: `8422b3e` --> `739c167` --> `8615696`
