@@ -1,0 +1,88 @@
+import '../models/practice_prompt.dart';
+
+const List<PracticePrompt> seedPrompts = [
+  PracticePrompt(
+    id: 'pr-1',
+    prompt: 'Describe a skill you learned outside the classroom and why it matters.',
+    category: 'Storytelling',
+    suggestedSeconds: 60,
+    hint: 'Use a 3-beat arc: how you started, a challenge, and the lesson.',
+  ),
+  PracticePrompt(
+    id: 'pr-2',
+    prompt: 'Should meetings have a strict 25-minute default limit? Take a stand.',
+    category: 'Impromptu',
+    suggestedSeconds: 60,
+    hint: 'Use PREP: Point, Reason, Example, Point.',
+  ),
+  PracticePrompt(
+    id: 'pr-3',
+    prompt: 'Pitch your favorite book or movie in 30 seconds without spoiling it.',
+    category: 'Opening Hook',
+    suggestedSeconds: 30,
+    hint: 'Open with a hook question and end with who would love it.',
+  ),
+  PracticePrompt(
+    id: 'pr-4',
+    prompt: 'Explain how to make a great cup of tea or coffee as if teaching a beginner.',
+    category: 'Structure',
+    suggestedSeconds: 60,
+    hint: 'Use clear signposts: First, Next, Finally.',
+  ),
+  PracticePrompt(
+    id: 'pr-5',
+    prompt: 'What is one daily habit that gives you more energy or focus?',
+    category: 'Impromptu',
+    suggestedSeconds: 60,
+    hint: 'Contrast life before and after adopting the habit.',
+  ),
+  PracticePrompt(
+    id: 'pr-6',
+    prompt: 'Introduce yourself to a new team without listing your job title first.',
+    category: 'Opening Hook',
+    suggestedSeconds: 45,
+    hint: 'Lead with what problem you enjoy solving or a memorable detail.',
+  ),
+  PracticePrompt(
+    id: 'pr-7',
+    prompt: 'Is learning from mistakes better than learning from experts? Defend your view.',
+    category: 'Impromptu',
+    suggestedSeconds: 90,
+    hint: 'Acknowledge the other side briefly, then reinforce your main point.',
+  ),
+  PracticePrompt(
+    id: 'pr-8',
+    prompt: 'Share a moment when a plan went wrong and what you did next.',
+    category: 'Storytelling',
+    suggestedSeconds: 60,
+    hint: 'Start right inside the moment—skip the long background setup.',
+  ),
+  PracticePrompt(
+    id: 'pr-9',
+    prompt: 'How would you politely respond to a question you do not know the answer to?',
+    category: 'Q&A',
+    suggestedSeconds: 30,
+    hint: 'Validate the question, stay honest, and offer a clear follow-up.',
+  ),
+  PracticePrompt(
+    id: 'pr-10',
+    prompt: 'Convince a friend to take a 15-minute walk without their phone today.',
+    category: 'Closing CTA',
+    suggestedSeconds: 60,
+    hint: 'Paint the payoff vividly and close with one easy invitation.',
+  ),
+  PracticePrompt(
+    id: 'pr-11',
+    prompt: 'Describe an everyday object in a way that makes it sound extraordinary.',
+    category: 'Vocal Variety',
+    suggestedSeconds: 45,
+    hint: 'Play with pace, contrast, and one deliberate 2-second pause.',
+  ),
+  PracticePrompt(
+    id: 'pr-12',
+    prompt: 'What advice would you give someone giving their very first presentation?',
+    category: 'Fundamentals',
+    suggestedSeconds: 60,
+    hint: 'Share at most three short, encouraging takeaways.',
+  ),
+];
