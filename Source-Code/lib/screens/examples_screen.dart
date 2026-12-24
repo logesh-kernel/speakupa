@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../core/constants/app_constants.dart';
@@ -16,14 +18,29 @@ class ExamplesScreen extends StatefulWidget {
 }
 
 class _ExamplesScreenState extends State<ExamplesScreen> {
+  final Random _random = Random();
   String _selectedCategory = 'All';
   String _selectedDifficulty = 'All';
+  int _spotlightIndex = 0;
+
+  void _shuffleSpotlight() {
+    final total = widget.appState.examples.length;
+    if (total <= 1) return;
+    int next = _spotlightIndex;
+    while (next == _spotlightIndex) {
+      next = _random.nextInt(total);
+    }
+    setState(() => _spotlightIndex = next);
+  }
 
   @override
   Widget build(BuildContext context) {
     final state = widget.appState;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final spotlight = state.examples.isNotEmpty
+        ? state.examples[_spotlightIndex % state.examples.length]
+        : null;
 
     final filtered = state.examples.where((e) {
       final matchCategory =
@@ -36,6 +53,77 @@ class _ExamplesScreenState extends State<ExamplesScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
+        if (spotlight != null) ...[
+          Card(
+            color: scheme.primaryContainer.withValues(alpha: 0.45),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ExampleDetailScreen(
+                      appState: state,
+                      example: spotlight,
+                    ),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.auto_awesome_rounded,
+                          size: 18,
+                          color: scheme.primary,
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            'Quick Spotlight • ${spotlight.category}',
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: scheme.primary,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Shuffle spotlight example',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: _shuffleSpotlight,
+                          icon: Icon(
+                            Icons.shuffle_rounded,
+                            size: 18,
+                            color: scheme.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      spotlight.title,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '"${spotlight.afterText}"',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
         Text(
           'Compare weak vs. strong phrasing across real speaking moments.',
           style: theme.textTheme.bodyMedium?.copyWith(
