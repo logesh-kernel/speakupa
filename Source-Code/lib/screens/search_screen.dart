@@ -58,53 +58,66 @@ class _SearchScreenState extends State<SearchScreen> {
     final scheme = theme.colorScheme;
     final q = _query.trim().toLowerCase();
 
-    final matchingTopics = <Topic>[];
-    final matchingExamples = <SpeechExample>[];
-    final matchingChecklist = <ChecklistItem>[];
+    final allMatchingTopics = <Topic>[];
+    final allMatchingExamples = <SpeechExample>[];
+    final allMatchingChecklist = <ChecklistItem>[];
 
     if (q.isNotEmpty) {
-      if (_scope == 'All' || _scope == 'Topics') {
-        matchingTopics.addAll(
-          state.topics.where((t) {
-            return t.title.toLowerCase().contains(q) ||
-                t.category.toLowerCase().contains(q) ||
-                t.summary.toLowerCase().contains(q) ||
-                t.keyTakeaways.any((k) => k.toLowerCase().contains(q)) ||
-                t.sections.any(
-                  (s) =>
-                      s.heading.toLowerCase().contains(q) ||
-                      s.body.toLowerCase().contains(q),
-                );
-          }),
-        );
-      }
-      if (_scope == 'All' || _scope == 'Examples') {
-        matchingExamples.addAll(
-          state.examples.where((e) {
-            return e.title.toLowerCase().contains(q) ||
-                e.category.toLowerCase().contains(q) ||
-                e.context.toLowerCase().contains(q) ||
-                e.beforeText.toLowerCase().contains(q) ||
-                e.afterText.toLowerCase().contains(q) ||
-                e.whyItWorks.toLowerCase().contains(q) ||
-                e.tags.any((tag) => tag.toLowerCase().contains(q));
-          }),
-        );
-      }
-      if (_scope == 'All' || _scope == 'Checklist') {
-        matchingChecklist.addAll(
-          state.checklist.where((c) {
-            return c.title.toLowerCase().contains(q) ||
-                c.phase.toLowerCase().contains(q) ||
-                c.description.toLowerCase().contains(q);
-          }),
-        );
-      }
+      allMatchingTopics.addAll(
+        state.topics.where((t) {
+          return t.title.toLowerCase().contains(q) ||
+              t.category.toLowerCase().contains(q) ||
+              t.summary.toLowerCase().contains(q) ||
+              t.keyTakeaways.any((k) => k.toLowerCase().contains(q)) ||
+              t.sections.any(
+                (s) =>
+                    s.heading.toLowerCase().contains(q) ||
+                    s.body.toLowerCase().contains(q),
+              );
+        }),
+      );
+      allMatchingExamples.addAll(
+        state.examples.where((e) {
+          return e.title.toLowerCase().contains(q) ||
+              e.category.toLowerCase().contains(q) ||
+              e.context.toLowerCase().contains(q) ||
+              e.beforeText.toLowerCase().contains(q) ||
+              e.afterText.toLowerCase().contains(q) ||
+              e.whyItWorks.toLowerCase().contains(q) ||
+              e.tags.any((tag) => tag.toLowerCase().contains(q));
+        }),
+      );
+      allMatchingChecklist.addAll(
+        state.checklist.where((c) {
+          return c.title.toLowerCase().contains(q) ||
+              c.phase.toLowerCase().contains(q) ||
+              c.description.toLowerCase().contains(q);
+        }),
+      );
     }
 
+    final matchingTopics =
+        (_scope == 'All' || _scope == 'Topics') ? allMatchingTopics : <Topic>[];
+    final matchingExamples = (_scope == 'All' || _scope == 'Examples')
+        ? allMatchingExamples
+        : <SpeechExample>[];
+    final matchingChecklist = (_scope == 'All' || _scope == 'Checklist')
+        ? allMatchingChecklist
+        : <ChecklistItem>[];
+
+    final allCount = allMatchingTopics.length +
+        allMatchingExamples.length +
+        allMatchingChecklist.length;
     final totalResults = matchingTopics.length +
         matchingExamples.length +
         matchingChecklist.length;
+
+    final scopeCounts = <String, int>{
+      'All': allCount,
+      'Topics': allMatchingTopics.length,
+      'Examples': allMatchingExamples.length,
+      'Checklist': allMatchingChecklist.length,
+    };
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -131,10 +144,12 @@ class _SearchScreenState extends State<SearchScreen> {
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: ['All', 'Topics', 'Examples', 'Checklist'].map((scope) {
+              final count = scopeCounts[scope] ?? 0;
+              final label = q.isEmpty ? scope : '$scope ($count)';
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ChoiceChip(
-                  label: Text(scope),
+                  label: Text(label),
                   selected: _scope == scope,
                   onSelected: (_) => setState(() => _scope = scope),
                 ),
