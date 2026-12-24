@@ -8,6 +8,7 @@ import '../data/seed_topics.dart';
 import '../models/checklist_item.dart';
 import '../models/practice_prompt.dart';
 import '../models/speech_example.dart';
+import '../models/speech_outline.dart';
 import '../models/topic.dart';
 import '../services/storage_service.dart';
 
@@ -20,6 +21,7 @@ class AppState extends ChangeNotifier {
     _recentSearches = _storage.loadRecentSearches();
     _practiceSessions = _storage.loadPracticeSessions();
     _themeMode = _storage.loadThemeMode();
+    _speechOutline = _storage.loadSpeechOutline();
   }
 
   final StorageService _storage;
@@ -31,6 +33,7 @@ class AppState extends ChangeNotifier {
   late List<String> _recentSearches;
   late int _practiceSessions;
   late ThemeMode _themeMode;
+  late SpeechOutline _speechOutline;
 
   List<Topic> get topics => seedTopics;
   List<SpeechExample> get examples => seedExamples;
@@ -45,6 +48,7 @@ class AppState extends ChangeNotifier {
   List<String> get recentSearches => List.unmodifiable(_recentSearches);
   int get practiceSessions => _practiceSessions;
   ThemeMode get themeMode => _themeMode;
+  SpeechOutline get speechOutline => _speechOutline;
 
   double get topicProgress =>
       topics.isEmpty ? 0 : _studiedTopicIds.length / topics.length;
@@ -145,6 +149,18 @@ class AppState extends ChangeNotifier {
     await _storage.saveThemeMode(mode);
   }
 
+  Future<void> saveSpeechOutline(SpeechOutline outline) async {
+    _speechOutline = outline;
+    notifyListeners();
+    await _storage.saveSpeechOutline(outline);
+  }
+
+  Future<void> clearSpeechOutline() async {
+    _speechOutline = const SpeechOutline();
+    notifyListeners();
+    await _storage.saveSpeechOutline(_speechOutline);
+  }
+
   Future<void> resetAllProgress() async {
     _studiedTopicIds.clear();
     _bookmarkedTopicIds.clear();
@@ -152,6 +168,7 @@ class AppState extends ChangeNotifier {
     _checkedChecklistIds.clear();
     _recentSearches.clear();
     _practiceSessions = 0;
+    _speechOutline = const SpeechOutline();
     notifyListeners();
     await _storage.clearAllProgress();
   }

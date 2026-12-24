@@ -14,6 +14,7 @@ class AppConstants {
   static const String keyRecentSearches = 'recent_searches';
   static const String keyPracticeSessions = 'practice_sessions';
   static const String keyThemeMode = 'theme_mode';
+  static const String keyOutlineFields = 'speech_outline_fields';
 
   static const int maxRecentSearches = 8;
 

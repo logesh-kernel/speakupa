@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/constants/app_constants.dart';
+import '../models/speech_outline.dart';
 
 class StorageService {
   StorageService(this._prefs);
@@ -65,6 +66,33 @@ class StorageService {
     return _prefs.setString(AppConstants.keyThemeMode, value);
   }
 
+  SpeechOutline loadSpeechOutline() {
+    final fields = _prefs.getStringList(AppConstants.keyOutlineFields);
+    if (fields == null || fields.length < 6) {
+      return const SpeechOutline();
+    }
+    return SpeechOutline(
+      title: fields[0],
+      hook: fields[1],
+      point1: fields[2],
+      point2: fields[3],
+      point3: fields[4],
+      close: fields[5],
+    );
+  }
+
+  Future<void> saveSpeechOutline(SpeechOutline outline) => _prefs.setStringList(
+        AppConstants.keyOutlineFields,
+        [
+          outline.title,
+          outline.hook,
+          outline.point1,
+          outline.point2,
+          outline.point3,
+          outline.close,
+        ],
+      );
+
   Future<void> clearAllProgress() async {
     await _prefs.remove(AppConstants.keyStudiedTopics);
     await _prefs.remove(AppConstants.keyBookmarkedTopics);
@@ -72,5 +100,6 @@ class StorageService {
     await _prefs.remove(AppConstants.keyCheckedChecklist);
     await _prefs.remove(AppConstants.keyRecentSearches);
     await _prefs.remove(AppConstants.keyPracticeSessions);
+    await _prefs.remove(AppConstants.keyOutlineFields);
   }
 }
