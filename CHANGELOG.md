@@ -7,6 +7,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [3eab9a2] - 2026-12-24 12:35:30 IST
+
+- **Progression**: `ca25be9` --> `93f83ae` --> `3eab9a2`
+- **Old Commit Hash**: `ca25be9`
+- **New Commit Hash**: `3eab9a2`
+- **Timestamp (IST)**: `2026-12-24 12:35:30 IST`
+- **Commit Message**: `feat(examples): add random example spotlight card on Examples screen`
+
+### Progression Summary
+Added a Quick Spotlight card at the top of ExamplesScreen highlighting a speaking example.\nIncluded a Shuffle icon button to rotate through examples without repeating the current item.\nTapping the spotlight opens ExampleDetailScreen directly for Before vs. After review.
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThis ExamplesScreen spotlight addition was applied in this turn following user approval.
+
+---
+
 ## [ca25be9] - 2026-12-24 12:30:24 IST
 
 - **Progression**: `9dbf742` --> `c48e6cc` --> `ca25be9`
