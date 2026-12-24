@@ -96,10 +96,16 @@ class _LearnScreenState extends State<LearnScreen> {
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: ['All', ...AppConstants.topicCategories].map((cat) {
+              final catTopics = cat == 'All'
+                  ? state.topics
+                  : state.topics.where((t) => t.category == cat).toList();
+              final studiedInCat = catTopics
+                  .where((t) => state.isTopicStudied(t.id))
+                  .length;
               return Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: ChoiceChip(
-                  label: Text(cat),
+                  label: Text('$cat ($studiedInCat/${catTopics.length})'),
                   selected: _selectedCategory == cat,
                   onSelected: (_) => setState(() => _selectedCategory = cat),
                 ),
