@@ -18,6 +18,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [a521cc3] - 2026-12-24 14:34:50 IST
+
+- **Progression**: `4c995eb` --> `a091a9f` --> `a521cc3`
+- **Old Commit Hash**: `4c995eb`
+- **New Commit Hash**: `a521cc3`
+- **Timestamp (IST)**: `2026-12-24 14:34:50 IST`
+- **Commit Message**: `docs(readme): add induced features table and app flowmap`
+
+### Progression Summary
+Added an Induced Features table to README.md summarizing all 12 enhancements added across Speakupa.\nAdded a Mermaid App Flowmap diagram illustrating navigation, interactive tools, and offline StorageService persistence.\nUpdated Practice timer docs to 30s-360s and recorded the built release APK (apk/speakupa-1.0.0.apk, 47.76 MB).
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThis README update was applied in this turn following the user request for induced features and a flowmap.
+
+---
+
 ## [4c995eb] - 2026-12-24 12:54:04 IST
 
 - **Progression**: `4735bd5` --> `d73c011` --> `4c995eb`
