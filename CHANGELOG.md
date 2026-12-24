@@ -13,6 +13,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [8e25982] - 2026-12-24 12:43:40 IST
+
+- **Progression**: `cbe6214` --> `c1164ee` --> `8e25982`
+- **Old Commit Hash**: `cbe6214`
+- **New Commit Hash**: `8e25982`
+- **Timestamp (IST)**: `2026-12-24 12:43:40 IST`
+- **Commit Message**: `feat(ui): add reading progress and next-lesson link on Topic Detail`
+
+### Progression Summary
+Added a Lesson X of N progress header and LinearProgressIndicator to TopicDetailScreen.\nAdded a Next Lesson navigation card at the end of each lesson using pushReplacement.\nVerified with flutter analyze (0 errors/warnings) and flutter test (4/4 passing).
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThese TopicDetailScreen navigation updates were applied in this turn following user approval.
+
+---
+
 ## [cbe6214] - 2026-12-24 12:42:27 IST
 
 - **Progression**: `cda6d14` --> `5d777ce` --> `cbe6214`
