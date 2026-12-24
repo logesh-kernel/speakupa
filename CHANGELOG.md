@@ -6,6 +6,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [ca25be9] - 2026-12-24 12:30:24 IST
+
+- **Progression**: `9dbf742` --> `c48e6cc` --> `ca25be9`
+- **Old Commit Hash**: `9dbf742`
+- **New Commit Hash**: `ca25be9`
+- **Timestamp (IST)**: `2026-12-24 12:30:24 IST`
+- **Commit Message**: `feat(learn): add category progress indicators on Learn screen`
+
+### Progression Summary
+Updated LearnScreen category ChoiceChips to display studied vs. total lesson counts for each category.\nHelps learners immediately spot which public speaking categories still have unstudied topics.\nVerified with flutter analyze (0 errors/warnings) and flutter test (4/4 passing).
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThis category progress chip update was applied in this turn following user approval.
+
+---
+
 ## [9dbf742] - 2026-12-24 12:26:50 IST
 
 - **Progression**: `8615696` --> `fa640e7` --> `9dbf742`
