@@ -197,4 +197,46 @@ const List<SpeechExample> seedExamples = [
         'Validates the questioner first to lower defensiveness, then answers calmly with evidence.',
     tags: ['qa', 'bridging', 'composure'],
   ),
+  SpeechExample(
+    id: 'ex-body-opener',
+    title: 'Grounded Opening Stance',
+    category: 'Opening Hooks',
+    difficulty: 'Beginner',
+    context: 'Stepping up to the front of a classroom or meeting room.',
+    beforeText:
+        '[Walks in fast, starts talking while still shuffling notes] Okay so hi everyone, let us get started quickly.',
+    afterText:
+        '[Steps to center, plants both feet, looks at one person, smiles, pauses 2 seconds] Good morning. Here is the one idea worth keeping from today.',
+    whyItWorks:
+        'Stillness before speaking projects calm authority and immediately quiets the room.',
+    tags: ['body-language', 'posture', 'pause', 'opening'],
+  ),
+  SpeechExample(
+    id: 'ex-pace-keyline',
+    title: 'Slowing Down for the Key Line',
+    category: 'Transitions',
+    difficulty: 'Intermediate',
+    context: 'Delivering the core takeaway after sharing background details.',
+    beforeText:
+        'So after reviewing all the data from last quarter it turned out the main issue was actually unclear ownership and we need to fix that right away.',
+    afterText:
+        'We looked at every missed deadline from last quarter. [Slows down, drops pitch slightly] The real bottleneck was not effort. [Pause 2 seconds] It was unclear ownership.',
+    whyItWorks:
+        'Shortening sentences and slowing pace forces the listener to lean in and remember the exact phrase.',
+    tags: ['pacing', 'pause', 'emphasis', 'delivery'],
+  ),
+  SpeechExample(
+    id: 'ex-body-gestures',
+    title: 'Purposeful Contrast Gestures',
+    category: 'Storytelling',
+    difficulty: 'Intermediate',
+    context: 'Comparing two choices or a before-and-after outcome onstage.',
+    beforeText:
+        '[Hands stay tucked in pockets] On one hand you can memorize a script, or on the other hand you can practice bullet points.',
+    afterText:
+        '[Extends left palm] Memorizing a script breaks the moment you forget a word. [Extends right palm] Practicing three bullet points keeps you natural and adaptable.',
+    whyItWorks:
+        'Visually placing contrasting ideas on left and right helps the audience picture the choice instantly.',
+    tags: ['body-language', 'gestures', 'contrast'],
+  ),
 ];
