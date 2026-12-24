@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+
+## [8615696] - 2026-12-24 12:25:23 IST
+
+- **Progression**: `8422b3e` --> `739c167` --> `8615696`
+- **Old Commit Hash**: `8422b3e`
+- **New Commit Hash**: `8615696`
+- **Timestamp (IST)**: `2026-12-24 12:25:23 IST`
+- **Commit Message**: `feat(practice): add interactive vocal warm-up card to Practice screen`
+
+### Progression Summary
+Created WarmupRoutineCard in Source-Code/lib/widgets/warmup_routine_card.dart with expandable step list, completion checkboxes, duration summary, and reset button.\nWired WarmupRoutineCard into PracticeScreen above the impromptu timer.\nUpdated PracticeScreen widget test to verify the warm-up card and scroll to the readiness checklist (4/4 tests passing).
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThese warm-up widget and test updates were implemented in this turn following user approval.
+
+---
+
 ## [8422b3e] - 2026-12-24 12:19:30 IST
 
 - **Progression**: `91c076d` --> `1775ad1` --> `8422b3e`
