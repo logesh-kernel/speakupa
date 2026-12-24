@@ -11,6 +11,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [cda6d14] - 2026-12-24 12:40:49 IST
+
+- **Progression**: `174ea0b` --> `0630f23` --> `cda6d14`
+- **Old Commit Hash**: `174ea0b`
+- **New Commit Hash**: `cda6d14`
+- **Timestamp (IST)**: `2026-12-24 12:40:49 IST`
+- **Commit Message**: `feat(settings): add copy progress summary action`
+
+### Progression Summary
+Added a Copy Progress Summary tile under Data & Progress in SettingsScreen.\nFormats studied topics, checklist completion, impromptu sessions, bookmarks, and saved outline status into plain text and copies it to the clipboard.\nShows a SnackBar confirmation upon copy.
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThis SettingsScreen export action was applied in this turn following user approval.
+
+---
+
 ## [174ea0b] - 2026-12-24 12:39:18 IST
 
 - **Progression**: `d223ed3` --> `674a770` --> `174ea0b`
