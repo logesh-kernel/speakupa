@@ -10,6 +10,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 
 
+
+## [174ea0b] - 2026-12-24 12:39:18 IST
+
+- **Progression**: `d223ed3` --> `674a770` --> `174ea0b`
+- **Old Commit Hash**: `d223ed3`
+- **New Commit Hash**: `174ea0b`
+- **Timestamp (IST)**: `2026-12-24 12:39:18 IST`
+- **Commit Message**: `feat(search): add result count badges on Search scope chips`
+
+### Progression Summary
+Computed topic, example, and checklist search matches independently of the active scope filter in SearchScreen.\nDisplayed live result counts inside the All, Topics, Examples, and Checklist ChoiceChips while searching.\nVerified with flutter analyze (0 errors/warnings) and flutter test (4/4 passing).
+
+### Keylogger Report
+Newest log file 2026-12-24__12-00-55.log is empty (0 bytes).\nLatest non-empty log 2026-12-24__11-01-16.log records the earlier Speakupa prompt in VS Code.\nThis SearchScreen scope count update was applied in this turn following user approval.
+
+---
+
 ## [d223ed3] - 2026-12-24 12:38:08 IST
 
 - **Progression**: `55be4a9` --> `d702a0b` --> `d223ed3`
