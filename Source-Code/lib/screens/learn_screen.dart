@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/constants/app_constants.dart';
 import '../state/app_state.dart';
+import '../widgets/empty_state.dart';
 import '../widgets/progress_summary_card.dart';
 import '../widgets/topic_card.dart';
 import 'topic_detail_screen.dart';
@@ -17,6 +18,7 @@ class LearnScreen extends StatefulWidget {
 
 class _LearnScreenState extends State<LearnScreen> {
   String _selectedCategory = 'All';
+  String _selectedDifficulty = 'All';
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +26,13 @@ class _LearnScreenState extends State<LearnScreen> {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 
-    final filteredTopics = _selectedCategory == 'All'
-        ? state.topics
-        : state.topics
-            .where((t) => t.category == _selectedCategory)
-            .toList();
+    final filteredTopics = state.topics.where((t) {
+      final matchCategory =
+          _selectedCategory == 'All' || t.category == _selectedCategory;
+      final matchDifficulty =
+          _selectedDifficulty == 'All' || t.difficulty == _selectedDifficulty;
+      return matchCategory && matchDifficulty;
+    }).toList();
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -103,6 +107,23 @@ class _LearnScreenState extends State<LearnScreen> {
             }).toList(),
           ),
         ),
+        const SizedBox(height: 10),
+        SizedBox(
+          height: 38,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: ['All', ...AppConstants.difficulties].map((diff) {
+              return Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: FilterChip(
+                  label: Text(diff),
+                  selected: _selectedDifficulty == diff,
+                  onSelected: (_) => setState(() => _selectedDifficulty = diff),
+                ),
+              );
+            }).toList(),
+          ),
+        ),
         const SizedBox(height: 16),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -113,35 +134,53 @@ class _LearnScreenState extends State<LearnScreen> {
                 fontWeight: FontWeight.w700,
               ),
             ),
-            Text(
-              '${filteredTopics.length} lessons',
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
+            if (_selectedCategory != 'All' || _selectedDifficulty != 'All')
+              TextButton(
+                onPressed: () {
+                  setState(() {
+                    _selectedCategory = 'All';
+                    _selectedDifficulty = 'All';
+                  });
+                },
+                child: const Text('Clear filters'),
+              )
+            else
+              Text(
+                '${filteredTopics.length} lessons',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
-            ),
           ],
         ),
         const SizedBox(height: 10),
-        ...filteredTopics.map(
-          (topic) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: TopicCard(
-              topic: topic,
-              isStudied: state.isTopicStudied(topic.id),
-              isBookmarked: state.isTopicBookmarked(topic.id),
-              onTap: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => TopicDetailScreen(
-                      appState: state,
-                      topic: topic,
+        if (filteredTopics.isEmpty)
+          const EmptyState(
+            icon: Icons.filter_list_off_rounded,
+            title: 'No matching lessons',
+            subtitle: 'Try selecting another category or difficulty filter.',
+          )
+        else
+          ...filteredTopics.map(
+            (topic) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: TopicCard(
+                topic: topic,
+                isStudied: state.isTopicStudied(topic.id),
+                isBookmarked: state.isTopicBookmarked(topic.id),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => TopicDetailScreen(
+                        appState: state,
+                        topic: topic,
+                      ),
                     ),
-                  ),
-                );
-              },
+                  );
+                },
+              ),
             ),
           ),
-        ),
       ],
     );
   }
