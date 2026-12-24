@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [91c076d] - 2026-12-24 12:01:13 IST
+
+- **Progression**: `ef229c7` --> `1af5df3` --> `91c076d`
+- **Old Commit Hash**: `ef229c7`
+- **New Commit Hash**: `91c076d`
+- **Timestamp (IST)**: `2026-12-24 12:01:13 IST`
+- **Commit Message**: `feat(app): build Speakupa public speaking Flutter app`
+
+### Progression Summary
+Created the Flutter project in `Source-Code/` (`com.example.speakupa`, Android & Web) and added `shared_preferences` for offline-first persistence.
+Implemented Material 3 light/dark theming, data models, `StorageService`, `AppState`, and 4-tab navigation (Learn, Examples, Search, Practice) plus Settings/Saved.
+Added 12 structured topics, 14 Before-vs-After speaking examples, a 16-item grouped readiness checklist, and a 12-prompt impromptu speaking timer activity.
+Verified with `flutter analyze` (0 errors, 0 warnings) and `flutter test` (4/4 tests passing).
+
+### Keylogger Report
+The newest log file `setup/keylogger/Windows/logs/2026-12-24__12-00-55.log` is currently empty (0 bytes).
+The latest non-empty log `2026-12-24__11-01-16.log` (3.1 KB) records typing the Speakupa app prompt (name, statement, and outcome) and replying `yes` in VS Code.
+No manual edits to Dart source files appear in that log because the Flutter app was generated and verified by the agent during this session.
+
+---
+
 ## [ef229c7] - 2026-12-24 11:57:41 IST
 
 - **Progression**: `538b89a` --> `ef229c7`
