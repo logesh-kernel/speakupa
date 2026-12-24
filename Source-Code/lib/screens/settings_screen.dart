@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/constants/app_constants.dart';
 import '../state/app_state.dart';
@@ -167,6 +168,47 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              Card(
+                child: ListTile(
+                  leading: Icon(
+                    Icons.ios_share_rounded,
+                    color: scheme.primary,
+                  ),
+                  title: const Text(
+                    'Copy Progress Summary',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: const Text(
+                    'Copy a plain-text report of your lessons, checklist, and sessions.',
+                  ),
+                  onTap: () async {
+                    final studied = appState.studiedTopicIds.length;
+                    final totalTopics = appState.topics.length;
+                    final checked = appState.checkedChecklistIds.length;
+                    final totalChecklist = appState.checklist.length;
+                    final summary = [
+                      'Speakupa Progress Summary',
+                      '-------------------------',
+                      'Topics studied: $studied/$totalTopics',
+                      'Checklist completed: $checked/$totalChecklist',
+                      'Impromptu sessions: ${appState.practiceSessions}',
+                      'Bookmarked topics: ${savedTopics.length}',
+                      'Bookmarked examples: ${savedExamples.length}',
+                      'Speech outline saved: ${appState.speechOutline.isEmpty ? 'No' : 'Yes'}',
+                    ].join('\n');
+                    await Clipboard.setData(ClipboardData(text: summary));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Progress summary copied to clipboard'),
+                          duration: Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(height: 10),
               Card(
                 child: ListTile(
                   leading: Icon(
