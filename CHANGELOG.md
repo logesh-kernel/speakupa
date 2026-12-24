@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8422b3e] - 2026-12-24 12:19:30 IST
+
+- **Progression**: `91c076d` --> `1775ad1` --> `8422b3e`
+- **Old Commit Hash**: `91c076d`
+- **New Commit Hash**: `8422b3e`
+- **Timestamp (IST)**: `2026-12-24 12:19:30 IST`
+- **Commit Message**: `feat(content): add vocal warm-up exercises model and seed data`
+
+### Progression Summary
+Added the `WarmupExercise` model in `Source-Code/lib/models/warmup_exercise.dart`.
+Seeded 6 quick vocal and physical pre-speech warm-up drills in `Source-Code/lib/data/seed_warmups.dart`.
+Covers box breathing, shoulder/jaw release, lip trills, forward humming, consonant articulation, and opening-line practice.
+
+### Keylogger Report
+The newest file `setup/keylogger/Windows/logs/2026-12-24__12-00-55.log` is currently empty (0 bytes).
+The latest non-empty log `2026-12-24__11-01-16.log` (3.1 KB) covers the initial Speakupa app prompt in VS Code.
+No manual Dart keystrokes appear in that log because the warm-up model and seed data were generated during this session.
+
+---
+
 ## [91c076d] - 2026-12-24 12:01:13 IST
 
 - **Progression**: `ef229c7` --> `1af5df3` --> `91c076d`
