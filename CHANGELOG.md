@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5b3173f] - 2026-12-31 12:21:10 IST
+
+- **Progression**: `6e4410c` --> `7d85030` --> `5b3173f`
+- **Old Commit Hash**: `6e4410c` (changelog commit: `7d85030`)
+- **New Commit Hash**: `5b3173f`
+- **Timestamp (IST)**: `2026-12-31 12:21:10 IST`
+- **Commit Message**: `feat(progress): show confidence trend badge across recent practice takes`
+
+### Progression Summary
+Added _confidenceTrend() in ProgressScreen comparing the two most recent rated practice takes.
+Displayed a clean pill badge (Improving, Steady, or Needs focus) next to the Recent Practice Log heading when 2+ rated takes exist.
+Verified with flutter analyze (0 issues).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__12-00-00.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [6e4410c] - 2026-12-31 12:20:02 IST
 
 - **Progression**: `9bdafcf` --> `22a1d6c` --> `6e4410c`
