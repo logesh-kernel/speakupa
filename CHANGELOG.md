@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fdb1664] - 2026-12-31 11:54:33 IST
+
+- **Progression**: `686117a` --> `796059a` --> `fdb1664`
+- **Old Commit Hash**: `686117a` (changelog commit: `796059a`)
+- **New Commit Hash**: `fdb1664`
+- **Timestamp (IST)**: `2026-12-31 11:54:33 IST`
+- **Commit Message**: `feat(progress): display confidence ratings, average, and 1-line notes`
+
+### Progression Summary
+Computed average confidence across rated practice takes in ProgressScreen and displayed it in the Speaking Mastery hero card.
+Updated Recent Practice Log rows to show each take's confidence rating (X/5 conf.) and italicized 1-line reflection note.
+Kept Avg Quiz visible gracefully when no takes have been rated yet.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [686117a] - 2026-12-31 11:54:18 IST
 
 - **Progression**: `fe02117` --> `0a219d1` --> `686117a`
