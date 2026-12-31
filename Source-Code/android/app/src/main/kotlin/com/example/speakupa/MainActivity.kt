@@ -1,5 +1,6 @@
-package com.example.rainwater_calculator
+package com.example.speakupa
 
 import io.flutter.embedding.android.FlutterActivity
 
 class MainActivity : FlutterActivity()
+

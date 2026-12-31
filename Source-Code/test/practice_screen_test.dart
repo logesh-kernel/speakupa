@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:rainwater_calculator/screens/practice_screen.dart';
-import 'package:rainwater_calculator/services/voice_recorder_service.dart';
-import 'package:rainwater_calculator/theme/app_theme.dart';
+import 'package:speakupa/screens/practice_screen.dart';
+import 'package:speakupa/services/voice_recorder_service.dart';
+import 'package:speakupa/theme/app_theme.dart';
 
 class _FakeVoiceRecorderBackend implements VoiceRecorderBackend {
   final StreamController<Duration> _positionCtrl = StreamController<Duration>.broadcast();

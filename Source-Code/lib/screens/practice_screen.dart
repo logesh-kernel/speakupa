@@ -140,7 +140,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
         return;
       }
 
-      final fileName = 'speakup_${DateTime.now().millisecondsSinceEpoch}';
+      final fileName = 'speakupa_${DateTime.now().millisecondsSinceEpoch}';
       await _backend.startRecording(fileName);
 
       if (!mounted) return;

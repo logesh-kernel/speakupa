@@ -138,7 +138,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     final dividerColor = isDarkMode ? AppTheme.darkBorder : AppTheme.lightBorder;
 
     return MaterialApp(
-      title: 'SpeakUp — Public Speaking Coach',
+      title: 'SpeakUpa — Public Speaking Coach',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

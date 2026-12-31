@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:rainwater_calculator/app.dart';
+import 'package:speakupa/app.dart';
 
 void main() {
-  testWidgets('SpeakUp Home Dashboard renders key sections and navigation', (tester) async {
+  testWidgets('SpeakUpa Home Dashboard renders key sections and navigation', (tester) async {
     await tester.pumpWidget(const SpeakUpApp());
 
-    expect(find.text('SpeakUp'), findsOneWidget);
+    expect(find.text('SpeakUpa'), findsOneWidget);
     expect(find.text('Welcome back, Speaker'), findsOneWidget);
     expect(find.text('Overcoming Stage Fright'), findsWidgets);
     expect(find.text('Start Lesson'), findsOneWidget);

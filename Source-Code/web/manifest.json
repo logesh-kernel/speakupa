@@ -1,6 +1,6 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "SpeakUpa",
+    "short_name": "SpeakUpa",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

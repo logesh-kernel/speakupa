@@ -2,9 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:rainwater_calculator/app.dart';
-import 'package:rainwater_calculator/models/practice_recording.dart';
-import 'package:rainwater_calculator/services/local_storage_service.dart';
+import 'package:speakupa/app.dart';
+import 'package:speakupa/models/practice_recording.dart';
+import 'package:speakupa/services/local_storage_service.dart';
 
 void main() {
   test('LocalStorageService saves and restores settings, progress, and recordings', () async {
