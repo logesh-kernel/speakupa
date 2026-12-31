@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6e4410c] - 2026-12-31 12:20:02 IST
+
+- **Progression**: `9bdafcf` --> `22a1d6c` --> `6e4410c`
+- **Old Commit Hash**: `9bdafcf` (changelog commit: `22a1d6c`)
+- **New Commit Hash**: `6e4410c`
+- **Timestamp (IST)**: `2026-12-31 12:20:02 IST`
+- **Commit Message**: `feat(lessons): add Next Lesson button for continuous reading flow`
+
+### Progression Summary
+Added an optional onOpenNextLesson callback and OutlinedButton ('Next: Lesson X') at the bottom of LessonDetailScreen.
+Wired sequential lesson navigation in LessonsScreen so users can jump straight to the next lesson without going back.
+Verified with flutter analyze (0 issues).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__12-00-00.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [9bdafcf] - 2026-12-31 12:11:15 IST
 
 - **Progression**: `5788627` --> `fb9fa09` --> `9bdafcf`
