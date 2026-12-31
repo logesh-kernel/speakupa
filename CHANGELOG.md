@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4737b73] - 2026-12-31 11:53:34 IST
+
+- **Progression**: `5b2015a` --> `363e021` --> `4737b73`
+- **Old Commit Hash**: `5b2015a` (changelog commit: `363e021`)
+- **New Commit Hash**: `4737b73`
+- **Timestamp (IST)**: `2026-12-31 11:53:34 IST`
+- **Commit Message**: `feat(model): add confidence rating and note fields to PracticeRecording`
+
+### Progression Summary
+Extended PracticeRecording with optional confidenceRating (1-5) and 1-line note fields.
+Added copyWith() and updated toJson()/fromJson() with safe range clamping (1-5) and trimming.
+Backward compatible with existing saved recordings lacking rating or note fields.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [5b2015a] - 2026-12-31 11:50:00 IST
 
 - **Progression**: `ef3b024` --> `5025a75` --> `5b2015a`
