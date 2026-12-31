@@ -74,6 +74,19 @@ class ProgressScreen extends StatelessWidget {
     return sum / rated.length;
   }
 
+  ({String label, IconData icon, Color color})? _confidenceTrend() {
+    final rated = recordings.where((r) => r.confidenceRating != null).toList();
+    if (rated.length < 2) return null;
+    final latest = rated[0].confidenceRating!;
+    final previous = rated[1].confidenceRating!;
+    if (latest > previous) {
+      return (label: 'Improving', icon: Icons.trending_up_rounded, color: AppTheme.accentTeal);
+    } else if (latest < previous) {
+      return (label: 'Needs focus', icon: Icons.trending_down_rounded, color: AppTheme.accentAmber);
+    }
+    return (label: 'Steady', icon: Icons.trending_flat_rounded, color: AppTheme.brandSeed);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -85,6 +98,7 @@ class ProgressScreen extends StatelessWidget {
     final overallProgress = totalLessons == 0 ? 0.0 : doneCount / totalLessons;
     final avgQuiz = _averageQuizPercent();
     final avgConfidence = _averageConfidence();
+    final confidenceTrend = _confidenceTrend();
     final hasCleanTake = recordings.any((r) => r.fillerCount == 0);
     final totalMinutes = (totalPracticeSeconds / 60).ceil();
 
@@ -540,12 +554,42 @@ class ProgressScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      'Recent Practice Log',
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.3,
-                      ),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          'Recent Practice Log',
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.3,
+                          ),
+                        ),
+                        if (confidenceTrend != null)
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            decoration: BoxDecoration(
+                              color: confidenceTrend.color.withValues(alpha: 0.14),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(confidenceTrend.icon, size: 14, color: confidenceTrend.color),
+                                const SizedBox(width: 4),
+                                Text(
+                                  confidenceTrend.label,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: confidenceTrend.color,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   TextButton(
