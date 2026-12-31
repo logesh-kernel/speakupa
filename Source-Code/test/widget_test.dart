@@ -29,7 +29,7 @@ void main() {
     expect(find.text('Warmups'), findsOneWidget);
   });
 
-  testWidgets('Settings opens and contains only the Dark Theme switch', (tester) async {
+  testWidgets('Settings opens with Dark Theme switch and participant info', (tester) async {
     await tester.pumpWidget(const SpeakUpApp());
 
     await tester.tap(find.byTooltip('Settings'));
@@ -39,6 +39,9 @@ void main() {
     expect(find.text('Dark Theme'), findsOneWidget);
     expect(find.byType(SwitchListTile), findsOneWidget);
     expect(find.text('Light appearance is on'), findsOneWidget);
+    expect(find.text('World Record Tournament App'), findsOneWidget);
+    expect(find.text('Logesh P'), findsOneWidget);
+    expect(find.text('2626j0671'), findsOneWidget);
 
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
