@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3b4a58a] - 2026-12-31 10:18:02 IST
+
+- **Progression**: `a95a8d8` --> `3b4a58a`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `3b4a58a`
+- **Timestamp (IST)**: `2026-12-31 10:18:02 IST`
+- **Commit Message**: `docs(plan): add SpeakUp public speaking implementation plan`
+
+### Progression Summary
+Added IMPLEMENTATION_PLAN.md defining the SpeakUp public speaking and presentation coach app.
+Documented the layered ChangeNotifier architecture, 4-tab navigation (Home, Lessons, Practice, Progress), and offline SharedPreferences storage.
+Detailed the complete 10-lesson curriculum, Practice Studio modes (timer, filler counter, prompts, cue cards, warmups), and Material 3 light/dark themes.
+Included the lib/ folder structure, six commit-ready milestones (M1-M6), screenshot plan, and store listing strategy.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists (1,769 bytes, updated 2026-12-31 10:17:34 IST).
+The file was left untracked and excluded from the commit.
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
