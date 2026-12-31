@@ -29,13 +29,20 @@ void main() {
     expect(find.text('Warmups'), findsOneWidget);
   });
 
-  testWidgets('Theme toggle switches between light and dark mode', (tester) async {
+  testWidgets('Settings opens and contains only the Dark Theme switch', (tester) async {
     await tester.pumpWidget(const SpeakUpApp());
 
-    expect(find.byIcon(Icons.dark_mode_rounded), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.dark_mode_rounded));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.light_mode_rounded), findsOneWidget);
+
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Dark Theme'), findsOneWidget);
+    expect(find.byType(SwitchListTile), findsOneWidget);
+    expect(find.text('Light appearance is on'), findsOneWidget);
+
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(find.text('Dark appearance is on'), findsOneWidget);
   });
 
   testWidgets('Next tip button cycles speaking tips', (tester) async {

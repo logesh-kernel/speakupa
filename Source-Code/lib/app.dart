@@ -5,6 +5,7 @@ import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/progress_screen.dart';
+import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 
 class SpeakUpApp extends StatefulWidget {
@@ -21,10 +22,29 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   final Map<int, int> _quizScores = {};
   int _totalPracticeSeconds = 0;
 
-  void _toggleTheme() {
+  void _setDarkMode(bool enabled) {
     setState(() {
-      _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+      _themeMode = enabled ? ThemeMode.dark : ThemeMode.light;
     });
+  }
+
+  void _openSettings(BuildContext navContext) {
+    Navigator.of(navContext).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StatefulBuilder(
+          builder: (context, setRouteState) {
+            final dark = _themeMode == ThemeMode.dark;
+            return SettingsScreen(
+              isDarkMode: dark,
+              onToggleDarkMode: (enabled) {
+                _setDarkMode(enabled);
+                setRouteState(() {});
+              },
+            );
+          },
+        ),
+      ),
+    );
   }
 
   void _selectTab(int index) {
@@ -59,62 +79,66 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   Widget build(BuildContext context) {
     final isDarkMode = _themeMode == ThemeMode.dark;
 
-    final destinations = <Widget>[
-      HomeScreen(
-        isDarkMode: isDarkMode,
-        completedLessonsCount: _completedLessons.length,
-        totalLessonsCount: kAllLessons.length,
-        practiceMinutes: (_totalPracticeSeconds / 60).ceil(),
-        onToggleTheme: _toggleTheme,
-        onOpenLessons: () => _selectTab(1),
-        onOpenPractice: () => _selectTab(2),
-        onOpenProgress: () => _selectTab(3),
-      ),
-      LessonsScreen(
-        completedLessons: _completedLessons,
-        quizScores: _quizScores,
-        onToggleComplete: _toggleLessonComplete,
-        onQuizSubmitted: _recordQuizScore,
-        onOpenPractice: () => _selectTab(2),
-      ),
-      PracticeScreen(onPracticeRecorded: _addPracticeSeconds),
-      const ProgressScreen(),
-    ];
-
     return MaterialApp(
       title: 'SpeakUp — Public Speaking Coach',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: _selectTab,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Home',
+      home: Builder(
+        builder: (navContext) {
+          final destinations = <Widget>[
+            HomeScreen(
+              isDarkMode: isDarkMode,
+              completedLessonsCount: _completedLessons.length,
+              totalLessonsCount: kAllLessons.length,
+              practiceMinutes: (_totalPracticeSeconds / 60).ceil(),
+              onOpenSettings: () => _openSettings(navContext),
+              onOpenLessons: () => _selectTab(1),
+              onOpenPractice: () => _selectTab(2),
+              onOpenProgress: () => _selectTab(3),
             ),
-            NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(Icons.menu_book_rounded),
-              label: 'Lessons',
+            LessonsScreen(
+              completedLessons: _completedLessons,
+              quizScores: _quizScores,
+              onToggleComplete: _toggleLessonComplete,
+              onQuizSubmitted: _recordQuizScore,
+              onOpenPractice: () => _selectTab(2),
             ),
-            NavigationDestination(
-              icon: Icon(Icons.mic_outlined),
-              selectedIcon: Icon(Icons.mic_rounded),
-              label: 'Practice',
+            PracticeScreen(onPracticeRecorded: _addPracticeSeconds),
+            const ProgressScreen(),
+          ];
+
+          return Scaffold(
+            body: IndexedStack(index: _selectedIndex, children: destinations),
+            bottomNavigationBar: NavigationBar(
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: _selectTab,
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.home_outlined),
+                  selectedIcon: Icon(Icons.home_rounded),
+                  label: 'Home',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book_rounded),
+                  label: 'Lessons',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.mic_outlined),
+                  selectedIcon: Icon(Icons.mic_rounded),
+                  label: 'Practice',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.insights_outlined),
+                  selectedIcon: Icon(Icons.insights_rounded),
+                  label: 'Progress',
+                ),
+              ],
             ),
-            NavigationDestination(
-              icon: Icon(Icons.insights_outlined),
-              selectedIcon: Icon(Icons.insights_rounded),
-              label: 'Progress',
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

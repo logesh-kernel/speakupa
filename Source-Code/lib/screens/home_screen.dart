@@ -12,7 +12,7 @@ class HomeScreen extends StatefulWidget {
     required this.completedLessonsCount,
     required this.totalLessonsCount,
     this.practiceMinutes = 0,
-    required this.onToggleTheme,
+    required this.onOpenSettings,
     required this.onOpenLessons,
     required this.onOpenPractice,
     required this.onOpenProgress,
@@ -22,7 +22,7 @@ class HomeScreen extends StatefulWidget {
   final int completedLessonsCount;
   final int totalLessonsCount;
   final int practiceMinutes;
-  final VoidCallback onToggleTheme;
+  final VoidCallback onOpenSettings;
   final VoidCallback onOpenLessons;
   final VoidCallback onOpenPractice;
   final VoidCallback onOpenProgress;
@@ -90,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
               // 1. Clean SaaS Top Header
               _HeaderBar(
                 isDarkMode: widget.isDarkMode,
-                onToggleTheme: widget.onToggleTheme,
+                onOpenSettings: widget.onOpenSettings,
               ),
               const SizedBox(height: 20),
 
@@ -233,11 +233,11 @@ class _HomeScreenState extends State<HomeScreen> {
 class _HeaderBar extends StatelessWidget {
   const _HeaderBar({
     required this.isDarkMode,
-    required this.onToggleTheme,
+    required this.onOpenSettings,
   });
 
   final bool isDarkMode;
-  final VoidCallback onToggleTheme;
+  final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -290,7 +290,7 @@ class _HeaderBar extends StatelessWidget {
           ),
         ),
         Tooltip(
-          message: isDarkMode ? 'Switch to light mode' : 'Switch to dark mode',
+          message: 'Settings',
           child: Material(
             color: colors.surface,
             shape: RoundedRectangleBorder(
@@ -300,13 +300,13 @@ class _HeaderBar extends StatelessWidget {
               ),
             ),
             child: InkWell(
-              onTap: onToggleTheme,
+              onTap: onOpenSettings,
               borderRadius: BorderRadius.circular(14),
               child: SizedBox(
                 width: 48,
                 height: 48,
                 child: Icon(
-                  isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  Icons.settings_outlined,
                   color: colors.onSurface,
                   size: 22,
                 ),
