@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ef3b024] - 2026-12-31 11:08:08 IST
+
+- **Progression**: `8983a17` --> `ab309b8` --> `ef3b024`
+- **Old Commit Hash**: `8983a17` (changelog commit: `ab309b8`)
+- **New Commit Hash**: `ef3b024`
+- **Timestamp (IST)**: `2026-12-31 11:08:08 IST`
+- **Commit Message**: `feat(storage): persist dark theme, lesson progress, quizzes, and practice logs offline`
+
+### Progression Summary
+Added LocalStorageService powered by shared_preferences to persist Dark Theme, completed lessons, quiz scores, total practice seconds, and recorded take metadata offline.
+Added JSON serialization (toJson/fromJson) to PracticeRecording with graceful fallback on corrupted or missing data.
+Hydrated SpeakUpApp before the first frame in main.dart so saved theme and progress restore cleanly with no flash when the app reopens.
+Added unit and widget tests in local_storage_test.dart; verified flutter analyze (0 issues) and flutter test (8/8 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [8983a17] - 2026-12-31 11:04:14 IST
 
 - **Progression**: `08a95f9` --> `8e5db39` --> `8983a17`
