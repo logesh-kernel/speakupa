@@ -9,6 +9,7 @@ import '../models/practice_recording.dart';
 import '../services/voice_recorder_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cue_cards_panel.dart';
+import '../widgets/self_check_sheet.dart';
 import '../widgets/warmups_panel.dart';
 
 enum _PracticeStudioMode { record, cueCards, warmups }
@@ -21,6 +22,7 @@ class PracticeScreen extends StatefulWidget {
     this.initialCueCards,
     this.onPracticeRecorded,
     this.onRecordingAdded,
+    this.onRecordingUpdated,
     this.onRecordingDeleted,
     this.onCueCardsChanged,
   });
@@ -30,6 +32,7 @@ class PracticeScreen extends StatefulWidget {
   final List<CueCard>? initialCueCards;
   final ValueChanged<int>? onPracticeRecorded;
   final ValueChanged<PracticeRecording>? onRecordingAdded;
+  final ValueChanged<PracticeRecording>? onRecordingUpdated;
   final ValueChanged<String>? onRecordingDeleted;
   final ValueChanged<List<CueCard>>? onCueCardsChanged;
 
@@ -209,6 +212,24 @@ class _PracticeScreenState extends State<PracticeScreen> {
         });
         widget.onPracticeRecorded?.call(recording.durationSeconds);
         widget.onRecordingAdded?.call(recording);
+
+        // Prompt optional post-practice quick self-check.
+        final result = await SelfCheckSheet.show(
+          context,
+          takeTitle: recording.title,
+        );
+        if (!mounted || result == null) return;
+        if (result.confidenceRating != null || result.note != null) {
+          final updated = recording.copyWith(
+            confidenceRating: result.confidenceRating,
+            note: result.note,
+          );
+          setState(() {
+            final idx = _recordings.indexWhere((r) => r.id == recording.id);
+            if (idx != -1) _recordings[idx] = updated;
+          });
+          widget.onRecordingUpdated?.call(updated);
+        }
       } else {
         setState(() {
           _isBusy = false;
@@ -774,8 +795,26 @@ class _PracticeScreenState extends State<PracticeScreen> {
                                               fontWeight: FontWeight.w700,
                                             ),
                                           ),
+                                          if (rec.confidenceRating != null)
+                                            Text(
+                                              '${rec.confidenceRating}/5 confidence',
+                                              style: theme.textTheme.bodySmall?.copyWith(
+                                                color: AppTheme.brandSeed,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
                                         ],
                                       ),
+                                      if (rec.note != null && rec.note!.isNotEmpty) ...[
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          rec.note!,
+                                          style: theme.textTheme.bodySmall?.copyWith(
+                                            color: colors.onSurfaceVariant,
+                                            fontStyle: FontStyle.italic,
+                                          ),
+                                        ),
+                                      ],
                                     ],
                                   ),
                                 ),

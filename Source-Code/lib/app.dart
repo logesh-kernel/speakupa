@@ -110,6 +110,14 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     widget.storage?.saveRecordings(_recordings);
   }
 
+  void _updateRecording(PracticeRecording updated) {
+    setState(() {
+      final idx = _recordings.indexWhere((item) => item.id == updated.id);
+      if (idx != -1) _recordings[idx] = updated;
+    });
+    widget.storage?.saveRecordings(_recordings);
+  }
+
   void _deleteRecording(String id) {
     setState(() {
       _recordings.removeWhere((item) => item.id == id);
@@ -160,6 +168,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
               initialCueCards: _cueCards,
               onPracticeRecorded: _addPracticeSeconds,
               onRecordingAdded: _addRecording,
+              onRecordingUpdated: _updateRecording,
               onRecordingDeleted: _deleteRecording,
               onCueCardsChanged: _updateCueCards,
             ),
