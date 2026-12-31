@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [08a95f9] - 2026-12-31 10:56:14 IST
+
+- **Progression**: `8c1d1de` --> `e6b4f9f` --> `08a95f9`
+- **Old Commit Hash**: `8c1d1de` (changelog commit: `e6b4f9f`)
+- **New Commit Hash**: `08a95f9`
+- **Timestamp (IST)**: `2026-12-31 10:56:14 IST`
+- **Commit Message**: `feat(settings): add minimal settings screen with dark theme switch`
+
+### Progression Summary
+Added a minimal SettingsScreen containing only the Dark Theme SwitchListTile as requested.
+Updated the HomeScreen header button to open Settings via Navigator instead of toggling theme directly.
+Wired live dark-mode state updates from SpeakUpApp into SettingsScreen using Builder and StatefulBuilder.
+Updated widget tests to verify Settings contains only the Dark Theme switch and toggles cleanly (5/5 passing, 0 analyzer issues).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [8c1d1de] - 2026-12-31 10:50:57 IST
 
 - **Progression**: `8676659` --> `530e70a` --> `8c1d1de`
