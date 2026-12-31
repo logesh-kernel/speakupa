@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [72ba67e] - 2026-12-31 12:41:13 IST
+
+- **Progression**: `2e3fa42` --> `6672e4e` --> `72ba67e`
+- **Old Commit Hash**: `2e3fa42` (changelog commit: `6672e4e`)
+- **New Commit Hash**: `72ba67e`
+- **Timestamp (IST)**: `2026-12-31 12:41:13 IST`
+- **Commit Message**: `feat(settings): add World Record Tournament App info with name and register number`
+
+### Progression Summary
+Added an About & Info card in SettingsScreen showing World Record Tournament App (SpeakUpa v1.0.0), Name (Logesh P), and Roll No / Register No (2626j0671).
+Updated widget_test.dart to assert the new participant info renders alongside the Dark Theme toggle.
+Verified flutter analyze (0 issues) and flutter test (14/14 passing, 0 warnings).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__12-00-00.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [2e3fa42] - 2026-12-31 12:22:43 IST
 
 - **Progression**: `5b3173f` --> `e4463ff` --> `2e3fa42`
