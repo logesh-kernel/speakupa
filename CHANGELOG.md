@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fe02117] - 2026-12-31 11:54:02 IST
+
+- **Progression**: `4737b73` --> `5d35619` --> `fe02117`
+- **Old Commit Hash**: `4737b73` (changelog commit: `5d35619`)
+- **New Commit Hash**: `fe02117`
+- **Timestamp (IST)**: `2026-12-31 11:54:02 IST`
+- **Commit Message**: `feat(ui): build optional SelfCheckSheet for confidence rating and 1-line note`
+
+### Progression Summary
+Created SelfCheckSheet modal bottom sheet with an optional 1-5 confidence rating selector and labeled feedback (Shaky to Confident).
+Added a concise 80-character 1-line note input with placeholder guidance (Slow down on point 2).
+Included clear Skip and Save actions plus a static SelfCheckSheet.show() helper.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [4737b73] - 2026-12-31 11:53:34 IST
 
 - **Progression**: `5b2015a` --> `363e021` --> `4737b73`
