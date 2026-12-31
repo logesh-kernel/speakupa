@@ -101,11 +101,19 @@ void main() {
     expect(find.text('RECORDING'), findsOneWidget);
     expect(find.text('Stop & Save'), findsOneWidget);
 
-    // Stop & save recording
+    // Stop & save recording -> Quick Self-Check sheet appears
     await tester.tap(find.text('Stop & Save'));
     await tester.pumpAndSettle();
+    expect(find.text('Quick Self-Check'), findsOneWidget);
+    await tester.tap(find.text('4'));
+    await tester.enterText(find.byType(TextField).first, 'Slow down on point 2');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
     expect(recordedSeconds, isNotNull);
     expect(find.text('Your Recordings (1)'), findsOneWidget);
+    expect(find.text('4/5 confidence'), findsOneWidget);
+    expect(find.text('Slow down on point 2'), findsOneWidget);
     expect(find.byTooltip('Play recording'), findsOneWidget);
 
     // Replay saved recording

@@ -19,6 +19,8 @@ void main() {
       targetSeconds: 30,
       fillerCount: 0,
       createdAt: DateTime(2026, 12, 31, 11, 0),
+      confidenceRating: 4,
+      note: 'Slow down on point 2',
     );
 
     await storage.saveDarkMode(true);
@@ -38,6 +40,8 @@ void main() {
     expect(state.recordings.length, 1);
     expect(state.recordings.first.title, 'Take 1  •  30s Timer');
     expect(state.recordings.first.fillerCount, 0);
+    expect(state.recordings.first.confidenceRating, 4);
+    expect(state.recordings.first.note, 'Slow down on point 2');
   });
 
   test('LocalStorageService falls back safely on corrupted JSON', () async {
