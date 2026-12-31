@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c9caeb1] - 2026-12-31 11:58:31 IST
+
+- **Progression**: `85ec221` --> `d8b6688` --> `c9caeb1`
+- **Old Commit Hash**: `85ec221` (changelog commit: `d8b6688`)
+- **New Commit Hash**: `c9caeb1`
+- **Timestamp (IST)**: `2026-12-31 11:58:31 IST`
+- **Commit Message**: `chore(rebrand): rename app and package to SpeakUpa and remove unused template screens`
+
+### Progression Summary
+Rebranded the Flutter package, Android namespace/applicationId, AndroidManifest label, MainActivity package, and Web metadata from rainwater_calculator to speakupa / SpeakUpa.
+Updated app titles, HomeScreen header branding, and recording filename prefix to SpeakUpa / speakupa_.
+Removed the four leftover unused rainwater template screens (calculator, dashboard, guide, history).
+Updated all test imports and assertions to package:speakupa and verified flutter pub get, flutter analyze (0 issues), and flutter test (10/10 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [85ec221] - 2026-12-31 11:55:15 IST
 
 - **Progression**: `fdb1664` --> `62d70d3` --> `85ec221`
