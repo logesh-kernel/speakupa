@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2f92322] - 2026-12-31 12:04:21 IST
+
+- **Progression**: `1cb5515` --> `3ce98ef` --> `2f92322`
+- **Old Commit Hash**: `1cb5515` (changelog commit: `3ce98ef`)
+- **New Commit Hash**: `2f92322`
+- **Timestamp (IST)**: `2026-12-31 12:04:21 IST`
+- **Commit Message**: `feat(streak): add seamless offline daily streak counter across Home and Progress`
+
+### Progression Summary
+Added pure streak_calculator.dart utility (formatDayKey and computeCurrentStreak) handling today, yesterday carry-over, consecutive streaks, and gaps.
+Persisted active day keys offline in LocalStorageService (su_active_days_v1) and included dates from existing recordings automatically.
+Wired live streak tracking on lesson completion, quiz submission, and recording saves across HomeScreen and ProgressScreen.
+Added streak_test.dart; verified flutter analyze (0 issues) and flutter test (12/12 passing, 0 warnings).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__11-00-47.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [1cb5515] - 2026-12-31 12:01:16 IST
 
 - **Progression**: `c9caeb1` --> `ca8bff1` --> `1cb5515`
