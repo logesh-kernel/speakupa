@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/lessons_data.dart';
+import '../models/lesson.dart';
 import '../models/speakup_preview_data.dart';
 import '../theme/app_theme.dart';
 
@@ -7,6 +9,8 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
     required this.isDarkMode,
+    required this.completedLessonsCount,
+    required this.totalLessonsCount,
     required this.onToggleTheme,
     required this.onOpenLessons,
     required this.onOpenPractice,
@@ -14,6 +18,8 @@ class HomeScreen extends StatefulWidget {
   });
 
   final bool isDarkMode;
+  final int completedLessonsCount;
+  final int totalLessonsCount;
   final VoidCallback onToggleTheme;
   final VoidCallback onOpenLessons;
   final VoidCallback onOpenPractice;
@@ -26,8 +32,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _tipIndex = 0;
 
-  // Placeholder progress metrics wired to real storage in M5.
-  static const int _completedLessons = 0;
+  // Placeholder practice metrics wired to real storage in later milestones.
   static const int _practiceMinutes = 0;
   static const int _streakDays = 0;
 
@@ -41,8 +46,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final nextLesson = kLessonSummaries[_completedLessons.clamp(0, kLessonSummaries.length - 1)];
-    final progressValue = _completedLessons / kLessonSummaries.length;
+    final completedLessons = widget.completedLessonsCount;
+    final totalLessons = widget.totalLessonsCount;
+    final nextLesson = kAllLessons[completedLessons.clamp(0, kAllLessons.length - 1)];
+    final progressValue = totalLessons == 0 ? 0.0 : completedLessons / totalLessons;
 
     const quickTools = <QuickPracticeItem>[
       QuickPracticeItem(
@@ -107,8 +114,8 @@ class _HomeScreenState extends State<HomeScreen> {
               // 3. Hero Continue Card
               _HeroContinueCard(
                 lesson: nextLesson,
-                completedLessons: _completedLessons,
-                totalLessons: kLessonSummaries.length,
+                completedLessons: completedLessons,
+                totalLessons: totalLessons,
                 progress: progressValue,
                 onStartLesson: widget.onOpenLessons,
                 onQuickPractice: widget.onOpenPractice,
@@ -121,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: _KpiTile(
                       label: 'Lessons',
-                      value: '$_completedLessons/10',
+                      value: '$completedLessons/$totalLessons',
                       caption: 'Completed',
                       icon: Icons.menu_book_rounded,
                       accentColor: AppTheme.brandSeed,
@@ -200,12 +207,12 @@ class _HomeScreenState extends State<HomeScreen> {
               // 7. 10-Lesson Path Preview
               _SectionHeader(
                 title: 'Your 10-Lesson Path',
-                subtitle: 'Step-by-step from nerves to confident delivery',
+                subtitle: '4 core categories from nerves to confident delivery',
                 actionLabel: 'See all 10',
                 onAction: widget.onOpenLessons,
               ),
               const SizedBox(height: 12),
-              ...kLessonSummaries.take(3).map(
+              ...kAllLessons.take(3).map(
                     (lesson) => Padding(
                       padding: const EdgeInsets.only(bottom: 10),
                       child: _LessonPreviewTile(
@@ -321,7 +328,7 @@ class _HeroContinueCard extends StatelessWidget {
     required this.onQuickPractice,
   });
 
-  final LessonSummary lesson;
+  final Lesson lesson;
   final int completedLessons;
   final int totalLessons;
   final double progress;
@@ -388,7 +395,7 @@ class _HeroContinueCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      'LESSON ${lesson.number} OF $totalLessons • ${lesson.module.toUpperCase()}',
+                      'LESSON ${lesson.number} OF $totalLessons • ${lesson.category.shortTitle.toUpperCase()}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 11,
@@ -780,7 +787,7 @@ class _LessonPreviewTile extends StatelessWidget {
     required this.onTap,
   });
 
-  final LessonSummary lesson;
+  final Lesson lesson;
   final VoidCallback onTap;
 
   @override
@@ -800,7 +807,7 @@ class _LessonPreviewTile extends StatelessWidget {
                 width: 46,
                 height: 46,
                 decoration: BoxDecoration(
-                  color: colors.primaryContainer,
+                  color: lesson.category.color.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Center(
@@ -808,7 +815,7 @@ class _LessonPreviewTile extends StatelessWidget {
                     '${lesson.number}',
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w800,
-                      color: colors.primary,
+                      color: lesson.category.color,
                     ),
                   ),
                 ),
@@ -827,7 +834,7 @@ class _LessonPreviewTile extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      '${lesson.module}  •  ${lesson.durationMinutes} min read',
+                      '${lesson.category.title}  •  ${lesson.durationMinutes} min read',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'core/lessons_data.dart';
 import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
 import 'screens/practice_screen.dart';
@@ -16,6 +17,8 @@ class SpeakUpApp extends StatefulWidget {
 class _SpeakUpAppState extends State<SpeakUpApp> {
   ThemeMode _themeMode = ThemeMode.light;
   int _selectedIndex = 0;
+  final Set<int> _completedLessons = {};
+  final Map<int, int> _quizScores = {};
 
   void _toggleTheme() {
     setState(() {
@@ -29,6 +32,22 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     });
   }
 
+  void _toggleLessonComplete(int lessonNumber) {
+    setState(() {
+      if (_completedLessons.contains(lessonNumber)) {
+        _completedLessons.remove(lessonNumber);
+      } else {
+        _completedLessons.add(lessonNumber);
+      }
+    });
+  }
+
+  void _recordQuizScore(int lessonNumber, int score) {
+    setState(() {
+      _quizScores[lessonNumber] = score;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = _themeMode == ThemeMode.dark;
@@ -36,12 +55,20 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     final destinations = <Widget>[
       HomeScreen(
         isDarkMode: isDarkMode,
+        completedLessonsCount: _completedLessons.length,
+        totalLessonsCount: kAllLessons.length,
         onToggleTheme: _toggleTheme,
         onOpenLessons: () => _selectTab(1),
         onOpenPractice: () => _selectTab(2),
         onOpenProgress: () => _selectTab(3),
       ),
-      const LessonsScreen(),
+      LessonsScreen(
+        completedLessons: _completedLessons,
+        quizScores: _quizScores,
+        onToggleComplete: _toggleLessonComplete,
+        onQuizSubmitted: _recordQuizScore,
+        onOpenPractice: () => _selectTab(2),
+      ),
       const PracticeScreen(),
       const ProgressScreen(),
     ];
