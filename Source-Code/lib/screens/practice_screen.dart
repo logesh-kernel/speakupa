@@ -12,12 +12,14 @@ class PracticeScreen extends StatefulWidget {
   const PracticeScreen({
     super.key,
     this.backend,
+    this.initialRecordings = const [],
     this.onPracticeRecorded,
     this.onRecordingAdded,
     this.onRecordingDeleted,
   });
 
   final VoiceRecorderBackend? backend;
+  final List<PracticeRecording> initialRecordings;
   final ValueChanged<int>? onPracticeRecorded;
   final ValueChanged<PracticeRecording>? onRecordingAdded;
   final ValueChanged<String>? onRecordingDeleted;
@@ -51,6 +53,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   void initState() {
     super.initState();
     _backend = widget.backend ?? DeviceVoiceRecorderBackend();
+    _recordings.addAll(widget.initialRecordings);
 
     _positionSub = _backend.onPositionChanged.listen((pos) {
       if (!mounted) return;

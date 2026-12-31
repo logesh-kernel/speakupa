@@ -7,27 +7,47 @@ import 'screens/lessons_screen.dart';
 import 'screens/practice_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/settings_screen.dart';
+import 'services/local_storage_service.dart';
 import 'theme/app_theme.dart';
 
 class SpeakUpApp extends StatefulWidget {
-  const SpeakUpApp({super.key});
+  const SpeakUpApp({
+    super.key,
+    this.storage,
+    this.initialState = const PersistedAppState(),
+  });
+
+  final LocalStorageService? storage;
+  final PersistedAppState initialState;
 
   @override
   State<SpeakUpApp> createState() => _SpeakUpAppState();
 }
 
 class _SpeakUpAppState extends State<SpeakUpApp> {
-  ThemeMode _themeMode = ThemeMode.light;
+  late ThemeMode _themeMode;
   int _selectedIndex = 0;
-  final Set<int> _completedLessons = {};
-  final Map<int, int> _quizScores = {};
-  final List<PracticeRecording> _recordings = [];
-  int _totalPracticeSeconds = 0;
+  late Set<int> _completedLessons;
+  late Map<int, int> _quizScores;
+  late List<PracticeRecording> _recordings;
+  late int _totalPracticeSeconds;
+
+  @override
+  void initState() {
+    super.initState();
+    final initial = widget.initialState;
+    _themeMode = initial.isDarkMode ? ThemeMode.dark : ThemeMode.light;
+    _completedLessons = Set<int>.from(initial.completedLessons);
+    _quizScores = Map<int, int>.from(initial.quizScores);
+    _recordings = List<PracticeRecording>.from(initial.recordings);
+    _totalPracticeSeconds = initial.totalPracticeSeconds;
+  }
 
   void _setDarkMode(bool enabled) {
     setState(() {
       _themeMode = enabled ? ThemeMode.dark : ThemeMode.light;
     });
+    widget.storage?.saveDarkMode(enabled);
   }
 
   void _openSettings(BuildContext navContext) {
@@ -63,30 +83,35 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
         _completedLessons.add(lessonNumber);
       }
     });
+    widget.storage?.saveCompletedLessons(_completedLessons);
   }
 
   void _recordQuizScore(int lessonNumber, int score) {
     setState(() {
       _quizScores[lessonNumber] = score;
     });
+    widget.storage?.saveQuizScores(_quizScores);
   }
 
   void _addPracticeSeconds(int seconds) {
     setState(() {
       _totalPracticeSeconds += seconds;
     });
+    widget.storage?.savePracticeSeconds(_totalPracticeSeconds);
   }
 
   void _addRecording(PracticeRecording recording) {
     setState(() {
       _recordings.insert(0, recording);
     });
+    widget.storage?.saveRecordings(_recordings);
   }
 
   void _deleteRecording(String id) {
     setState(() {
       _recordings.removeWhere((item) => item.id == id);
     });
+    widget.storage?.saveRecordings(_recordings);
   }
 
   @override
@@ -121,6 +146,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
               onOpenPractice: () => _selectTab(2),
             ),
             PracticeScreen(
+              initialRecordings: widget.initialState.recordings,
               onPracticeRecorded: _addPracticeSeconds,
               onRecordingAdded: _addRecording,
               onRecordingDeleted: _deleteRecording,
