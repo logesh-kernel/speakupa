@@ -100,5 +100,35 @@ void main() {
     await tester.tap(find.widgetWithText(NavigationDestination, 'Home'));
     await tester.pumpAndSettle();
     expect(find.text('1 of 10 lessons completed'), findsOneWidget);
+
+    // Check Progress tab syncs completed lesson and unlocks First Step milestone
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your Progress'), findsOneWidget);
+    expect(find.text('1 of 10 lessons completed'), findsWidgets);
+
+    await tester.scrollUntilVisible(
+      find.text('First Step'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('First Step'), findsOneWidget);
+    expect(find.text('Voice Ready'), findsOneWidget);
+    expect(find.text('Stage Master'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('All 10 Lessons'),
+      250,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('All 10 Lessons'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Recent Practice Log'),
+      350,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Recent Practice Log'), findsOneWidget);
+    expect(find.text('No practice sessions yet'), findsOneWidget);
   });
 }

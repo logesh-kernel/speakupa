@@ -13,10 +13,14 @@ class PracticeScreen extends StatefulWidget {
     super.key,
     this.backend,
     this.onPracticeRecorded,
+    this.onRecordingAdded,
+    this.onRecordingDeleted,
   });
 
   final VoiceRecorderBackend? backend;
   final ValueChanged<int>? onPracticeRecorded;
+  final ValueChanged<PracticeRecording>? onRecordingAdded;
+  final ValueChanged<String>? onRecordingDeleted;
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -191,6 +195,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
               : 'Saved ${recording.title} below — tap Play to listen back.';
         });
         widget.onPracticeRecorded?.call(recording.durationSeconds);
+        widget.onRecordingAdded?.call(recording);
       } else {
         setState(() {
           _isBusy = false;
@@ -252,6 +257,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
     setState(() {
       _recordings.removeWhere((item) => item.id == recording.id);
     });
+    widget.onRecordingDeleted?.call(recording.id);
   }
 
   void _resetSession() {

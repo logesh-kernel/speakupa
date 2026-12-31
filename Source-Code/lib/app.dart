@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/lessons_data.dart';
+import 'models/practice_recording.dart';
 import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
 import 'screens/practice_screen.dart';
@@ -20,6 +21,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   int _selectedIndex = 0;
   final Set<int> _completedLessons = {};
   final Map<int, int> _quizScores = {};
+  final List<PracticeRecording> _recordings = [];
   int _totalPracticeSeconds = 0;
 
   void _setDarkMode(bool enabled) {
@@ -75,9 +77,22 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     });
   }
 
+  void _addRecording(PracticeRecording recording) {
+    setState(() {
+      _recordings.insert(0, recording);
+    });
+  }
+
+  void _deleteRecording(String id) {
+    setState(() {
+      _recordings.removeWhere((item) => item.id == id);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = _themeMode == ThemeMode.dark;
+    final dividerColor = isDarkMode ? AppTheme.darkBorder : AppTheme.lightBorder;
 
     return MaterialApp(
       title: 'SpeakUp — Public Speaking Coach',
@@ -105,37 +120,53 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
               onQuizSubmitted: _recordQuizScore,
               onOpenPractice: () => _selectTab(2),
             ),
-            PracticeScreen(onPracticeRecorded: _addPracticeSeconds),
-            const ProgressScreen(),
+            PracticeScreen(
+              onPracticeRecorded: _addPracticeSeconds,
+              onRecordingAdded: _addRecording,
+              onRecordingDeleted: _deleteRecording,
+            ),
+            ProgressScreen(
+              completedLessons: _completedLessons,
+              quizScores: _quizScores,
+              recordings: _recordings,
+              totalPracticeSeconds: _totalPracticeSeconds,
+              onOpenLessons: () => _selectTab(1),
+              onOpenPractice: () => _selectTab(2),
+            ),
           ];
 
           return Scaffold(
             body: IndexedStack(index: _selectedIndex, children: destinations),
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: _selectTab,
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
-                  label: 'Home',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.menu_book_outlined),
-                  selectedIcon: Icon(Icons.menu_book_rounded),
-                  label: 'Lessons',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.mic_outlined),
-                  selectedIcon: Icon(Icons.mic_rounded),
-                  label: 'Practice',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.insights_outlined),
-                  selectedIcon: Icon(Icons.insights_rounded),
-                  label: 'Progress',
-                ),
-              ],
+            bottomNavigationBar: DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(top: BorderSide(color: dividerColor, width: 1)),
+              ),
+              child: NavigationBar(
+                selectedIndex: _selectedIndex,
+                onDestinationSelected: _selectTab,
+                destinations: const [
+                  NavigationDestination(
+                    icon: Icon(Icons.home_outlined),
+                    selectedIcon: Icon(Icons.home_rounded),
+                    label: 'Home',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.menu_book_outlined),
+                    selectedIcon: Icon(Icons.menu_book_rounded),
+                    label: 'Lessons',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.mic_outlined),
+                    selectedIcon: Icon(Icons.mic_rounded),
+                    label: 'Practice',
+                  ),
+                  NavigationDestination(
+                    icon: Icon(Icons.insights_outlined),
+                    selectedIcon: Icon(Icons.insights_rounded),
+                    label: 'Progress',
+                  ),
+                ],
+              ),
             ),
           );
         },

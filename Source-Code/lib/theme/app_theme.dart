@@ -45,7 +45,8 @@ abstract final class AppTheme {
         backgroundColor: lightSurface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: colorScheme.primaryContainer,
-        height: 72,
+        height: 74,
+        elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
@@ -105,7 +106,8 @@ abstract final class AppTheme {
         backgroundColor: darkSurface,
         surfaceTintColor: Colors.transparent,
         indicatorColor: colorScheme.primaryContainer,
-        height: 72,
+        height: 74,
+        elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
