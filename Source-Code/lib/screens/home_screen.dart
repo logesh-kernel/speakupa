@@ -12,6 +12,7 @@ class HomeScreen extends StatefulWidget {
     required this.completedLessonsCount,
     required this.totalLessonsCount,
     this.practiceMinutes = 0,
+    this.streakDays = 0,
     required this.onOpenSettings,
     required this.onOpenLessons,
     required this.onOpenPractice,
@@ -22,6 +23,7 @@ class HomeScreen extends StatefulWidget {
   final int completedLessonsCount;
   final int totalLessonsCount;
   final int practiceMinutes;
+  final int streakDays;
   final VoidCallback onOpenSettings;
   final VoidCallback onOpenLessons;
   final VoidCallback onOpenPractice;
@@ -33,9 +35,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tipIndex = 0;
-
-  // Placeholder streak metric wired to persistent storage in a later milestone.
-  static const int _streakDays = 0;
 
   void _nextTip() {
     setState(() {
@@ -151,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: _KpiTile(
                       label: 'Streak',
-                      value: '$_streakDays d',
+                      value: '${widget.streakDays} d',
                       caption: 'Daily habit',
                       icon: Icons.local_fire_department_rounded,
                       accentColor: AppTheme.accentAmber,

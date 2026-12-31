@@ -13,6 +13,7 @@ class PersistedAppState {
     this.totalPracticeSeconds = 0,
     this.recordings = const [],
     this.cueCards,
+    this.activeDayKeys = const {},
   });
 
   final bool isDarkMode;
@@ -21,6 +22,7 @@ class PersistedAppState {
   final int totalPracticeSeconds;
   final List<PracticeRecording> recordings;
   final List<CueCard>? cueCards;
+  final Set<String> activeDayKeys;
 }
 
 class LocalStorageService {
@@ -32,6 +34,7 @@ class LocalStorageService {
   static const String keyPracticeSeconds = 'su_practice_seconds_v1';
   static const String keyRecordings = 'su_recordings_v1';
   static const String keyCueCards = 'su_cue_cards_v1';
+  static const String keyActiveDays = 'su_active_days_v1';
   static const String keySchemaVersion = 'su_schema_version';
   static const int currentSchemaVersion = 1;
 
@@ -108,6 +111,8 @@ class LocalStorageService {
       }
     }
 
+    final activeDayKeys = (_prefs.getStringList(keyActiveDays) ?? const []).toSet();
+
     return PersistedAppState(
       isDarkMode: isDarkMode,
       completedLessons: completedLessons,
@@ -115,6 +120,7 @@ class LocalStorageService {
       totalPracticeSeconds: totalPracticeSeconds < 0 ? 0 : totalPracticeSeconds,
       recordings: recordings,
       cueCards: cueCards,
+      activeDayKeys: activeDayKeys,
     );
   }
 
@@ -147,5 +153,10 @@ class LocalStorageService {
   Future<void> saveCueCards(List<CueCard> cueCards) async {
     final encoded = cueCards.map((c) => c.toJson()).toList();
     await _prefs.setString(keyCueCards, jsonEncode(encoded));
+  }
+
+  Future<void> saveActiveDays(Set<String> activeDayKeys) async {
+    final sorted = activeDayKeys.toList()..sort();
+    await _prefs.setStringList(keyActiveDays, sorted);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/lessons_data.dart';
+import 'core/streak_calculator.dart';
 import 'models/cue_card.dart';
 import 'models/practice_recording.dart';
 import 'screens/home_screen.dart';
@@ -32,6 +33,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   late Map<int, int> _quizScores;
   late List<PracticeRecording> _recordings;
   late List<CueCard> _cueCards;
+  late Set<String> _activeDayKeys;
   late int _totalPracticeSeconds;
 
   @override
@@ -43,7 +45,19 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     _quizScores = Map<int, int>.from(initial.quizScores);
     _recordings = List<PracticeRecording>.from(initial.recordings);
     _cueCards = List<CueCard>.from(initial.cueCards ?? kStarterCueCards);
+    _activeDayKeys = Set<String>.from(initial.activeDayKeys);
+    // Include days from any previously persisted recordings seamlessly.
+    for (final rec in _recordings) {
+      _activeDayKeys.add(formatDayKey(rec.createdAt));
+    }
     _totalPracticeSeconds = initial.totalPracticeSeconds;
+  }
+
+  void _recordTodayActivity() {
+    final todayKey = formatDayKey(DateTime.now());
+    if (_activeDayKeys.add(todayKey)) {
+      widget.storage?.saveActiveDays(_activeDayKeys);
+    }
   }
 
   void _setDarkMode(bool enabled) {
@@ -84,6 +98,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
         _completedLessons.remove(lessonNumber);
       } else {
         _completedLessons.add(lessonNumber);
+        _recordTodayActivity();
       }
     });
     widget.storage?.saveCompletedLessons(_completedLessons);
@@ -92,6 +107,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   void _recordQuizScore(int lessonNumber, int score) {
     setState(() {
       _quizScores[lessonNumber] = score;
+      _recordTodayActivity();
     });
     widget.storage?.saveQuizScores(_quizScores);
   }
@@ -99,6 +115,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   void _addPracticeSeconds(int seconds) {
     setState(() {
       _totalPracticeSeconds += seconds;
+      _recordTodayActivity();
     });
     widget.storage?.savePracticeSeconds(_totalPracticeSeconds);
   }
@@ -106,8 +123,10 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   void _addRecording(PracticeRecording recording) {
     setState(() {
       _recordings.insert(0, recording);
+      _activeDayKeys.add(formatDayKey(recording.createdAt));
     });
     widget.storage?.saveRecordings(_recordings);
+    widget.storage?.saveActiveDays(_activeDayKeys);
   }
 
   void _updateRecording(PracticeRecording updated) {
@@ -136,6 +155,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   Widget build(BuildContext context) {
     final isDarkMode = _themeMode == ThemeMode.dark;
     final dividerColor = isDarkMode ? AppTheme.darkBorder : AppTheme.lightBorder;
+    final streakDays = computeCurrentStreak(_activeDayKeys);
 
     return MaterialApp(
       title: 'SpeakUpa — Public Speaking Coach',
@@ -151,6 +171,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
               completedLessonsCount: _completedLessons.length,
               totalLessonsCount: kAllLessons.length,
               practiceMinutes: (_totalPracticeSeconds / 60).ceil(),
+              streakDays: streakDays,
               onOpenSettings: () => _openSettings(navContext),
               onOpenLessons: () => _selectTab(1),
               onOpenPractice: () => _selectTab(2),
@@ -177,6 +198,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
               quizScores: _quizScores,
               recordings: _recordings,
               totalPracticeSeconds: _totalPracticeSeconds,
+              streakDays: streakDays,
               onOpenLessons: () => _selectTab(1),
               onOpenPractice: () => _selectTab(2),
             ),

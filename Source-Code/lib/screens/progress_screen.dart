@@ -29,6 +29,7 @@ class ProgressScreen extends StatelessWidget {
     required this.quizScores,
     required this.recordings,
     required this.totalPracticeSeconds,
+    this.streakDays = 0,
     required this.onOpenLessons,
     required this.onOpenPractice,
   });
@@ -37,6 +38,7 @@ class ProgressScreen extends StatelessWidget {
   final Map<int, int> quizScores;
   final List<PracticeRecording> recordings;
   final int totalPracticeSeconds;
+  final int streakDays;
   final VoidCallback onOpenLessons;
   final VoidCallback onOpenPractice;
 
@@ -236,7 +238,7 @@ class ProgressScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '$unlockedCount of ${milestones.length} milestones unlocked',
+                                '$unlockedCount of ${milestones.length} milestones  •  $streakDays-day streak',
                                 style: TextStyle(
                                   color: Colors.white.withValues(alpha: 0.78),
                                   fontSize: 13,
