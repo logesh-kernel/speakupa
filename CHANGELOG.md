@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [85ec221] - 2026-12-31 11:55:15 IST
+
+- **Progression**: `fdb1664` --> `62d70d3` --> `85ec221`
+- **Old Commit Hash**: `fdb1664` (changelog commit: `62d70d3`)
+- **New Commit Hash**: `85ec221`
+- **Timestamp (IST)**: `2026-12-31 11:55:15 IST`
+- **Commit Message**: `test(self-check): verify confidence rating, note persistence, and sheet flow`
+
+### Progression Summary
+Updated practice_screen_test.dart to exercise the post-practice Quick Self-Check sheet (rating 4/5 and note 'Slow down on point 2') and verify display on saved takes.
+Updated local_storage_test.dart to assert offline JSON round-trip persistence for confidenceRating and note.
+Verified flutter analyze (0 issues) and flutter test (10/10 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [fdb1664] - 2026-12-31 11:54:33 IST
 
 - **Progression**: `686117a` --> `796059a` --> `fdb1664`
