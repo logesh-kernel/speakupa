@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5b2015a] - 2026-12-31 11:50:00 IST
+
+- **Progression**: `ef3b024` --> `5025a75` --> `5b2015a`
+- **Old Commit Hash**: `ef3b024` (changelog commit: `5025a75`)
+- **New Commit Hash**: `5b2015a`
+- **Timestamp (IST)**: `2026-12-31 11:50:00 IST`
+- **Commit Message**: `feat(practice): add cue cards deck and guided vocal warmups with offline storage`
+
+### Progression Summary
+Expanded PracticeScreen with a clean 3-mode SegmentedButton switcher: Record, Cue Cards, and Warmups.
+Added CueCardsPanel and CueCard model (1 short title + up to 3 short bullets max) with 3 starter cards, Previous/Next stepper, inline rehearsal timer, and Add/Edit/Delete modal.
+Added WarmupsPanel with an interactive 4-4-4-4 Box Breathing pacer and 3 vocal, articulation, and pacing drills.
+Persisted custom cue cards offline in LocalStorageService (su_cue_cards_v1) and verified flutter analyze (0 issues) and flutter test (10/10 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [ef3b024] - 2026-12-31 11:08:08 IST
 
 - **Progression**: `8983a17` --> `ab309b8` --> `ef3b024`
