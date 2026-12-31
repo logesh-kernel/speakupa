@@ -65,6 +65,13 @@ class ProgressScreen extends StatelessWidget {
     return false;
   }
 
+  double? _averageConfidence() {
+    final rated = recordings.where((r) => r.confidenceRating != null).toList();
+    if (rated.isEmpty) return null;
+    final sum = rated.fold<int>(0, (acc, r) => acc + r.confidenceRating!);
+    return sum / rated.length;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -75,6 +82,7 @@ class ProgressScreen extends StatelessWidget {
     final doneCount = completedLessons.length;
     final overallProgress = totalLessons == 0 ? 0.0 : doneCount / totalLessons;
     final avgQuiz = _averageQuizPercent();
+    final avgConfidence = _averageConfidence();
     final hasCleanTake = recordings.any((r) => r.fillerCount == 0);
     final totalMinutes = (totalPracticeSeconds / 60).ceil();
 
@@ -272,8 +280,10 @@ class ProgressScreen extends StatelessWidget {
                           ),
                           Expanded(
                             child: _HeroStat(
-                              value: avgQuiz == null ? '--' : '${avgQuiz.round()}%',
-                              label: 'Avg Quiz',
+                              value: avgConfidence == null
+                                  ? (avgQuiz == null ? '--' : '${avgQuiz.round()}%')
+                                  : '${avgConfidence.toStringAsFixed(1)}/5',
+                              label: avgConfidence == null ? 'Avg Quiz' : 'Confidence',
                             ),
                           ),
                         ],
@@ -613,11 +623,27 @@ class ProgressScreen extends StatelessWidget {
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
-                            subtitle: Text(
-                              'Duration ${formatDuration(rec.durationSeconds)}  •  ${rec.fillerCount} filler${rec.fillerCount == 1 ? '' : 's'}',
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.onSurfaceVariant,
-                              ),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'Duration ${formatDuration(rec.durationSeconds)}  •  ${rec.fillerCount} filler${rec.fillerCount == 1 ? '' : 's'}'
+                                  '${rec.confidenceRating != null ? '  •  ${rec.confidenceRating}/5 conf.' : ''}',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
+                                ),
+                                if (rec.note != null && rec.note!.isNotEmpty) ...[
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    '"${rec.note!}"',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colors.onSurface,
+                                      fontStyle: FontStyle.italic,
+                                    ),
+                                  ),
+                                ],
+                              ],
                             ),
                             trailing: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
