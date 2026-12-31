@@ -294,6 +294,38 @@ class _PracticeScreenState extends State<PracticeScreen> {
     widget.onRecordingDeleted?.call(recording.id);
   }
 
+  Future<void> _editSelfCheck(PracticeRecording recording) async {
+    final result = await SelfCheckSheet.show(
+      context,
+      takeTitle: recording.title,
+      initialRating: recording.confidenceRating,
+      initialNote: recording.note,
+    );
+    if (!mounted || result == null) return;
+    final updated = recording.copyWith(
+      confidenceRating: result.confidenceRating,
+      note: result.note,
+    );
+    setState(() {
+      final idx = _recordings.indexWhere((r) => r.id == recording.id);
+      if (idx != -1) _recordings[idx] = updated;
+    });
+    widget.onRecordingUpdated?.call(updated);
+  }
+
+  ({String label, Color color}) _timeCheckStatus(PracticeRecording rec) {
+    if (rec.targetSeconds <= 0) {
+      return (label: 'Completed', color: AppTheme.accentTeal);
+    }
+    final ratio = rec.durationSeconds / rec.targetSeconds;
+    if (ratio >= 0.8 && ratio <= 1.05) {
+      return (label: 'On target', color: AppTheme.accentTeal);
+    } else if (ratio < 0.8) {
+      return (label: 'Short', color: AppTheme.accentAmber);
+    }
+    return (label: 'Over time', color: const Color(0xFFD9534F));
+  }
+
   void _resetSession() {
     if (_isRecording) return;
     setState(() {
@@ -740,6 +772,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
                       : rec.durationSeconds * 1000;
                   final currentMs = isPlaying ? _playPosition.inMilliseconds.clamp(0, totalMs) : 0;
                   final playProgress = totalMs > 0 ? currentMs / totalMs : 0.0;
+                  final timeCheck = _timeCheckStatus(rec);
+                  final targetRatio = rec.targetSeconds > 0
+                      ? (rec.durationSeconds / rec.targetSeconds).clamp(0.0, 1.0)
+                      : 1.0;
 
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 10),
@@ -819,6 +855,14 @@ class _PracticeScreenState extends State<PracticeScreen> {
                                   ),
                                 ),
                                 IconButton(
+                                  tooltip: 'Edit self-check',
+                                  onPressed: () => _editSelfCheck(rec),
+                                  icon: Icon(
+                                    Icons.rate_review_outlined,
+                                    color: colors.primary,
+                                  ),
+                                ),
+                                IconButton(
                                   tooltip: 'Delete recording',
                                   onPressed: () => _deleteRecording(rec),
                                   icon: Icon(
@@ -827,6 +871,62 @@ class _PracticeScreenState extends State<PracticeScreen> {
                                   ),
                                 ),
                               ],
+                            ),
+                            const SizedBox(height: 10),
+                            // Sleek Self Time-Check Strip
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              decoration: BoxDecoration(
+                                color: timeCheck.color.withValues(alpha: isDark ? 0.14 : 0.08),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Icon(Icons.schedule_rounded, size: 15, color: timeCheck.color),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        'Time check: ${formatDuration(rec.durationSeconds)} / ${formatDuration(rec.targetSeconds)}',
+                                        style: theme.textTheme.labelMedium?.copyWith(
+                                          fontWeight: FontWeight.w700,
+                                          fontFeatures: const [FontFeature.tabularFigures()],
+                                        ),
+                                      ),
+                                      const Spacer(),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: timeCheck.color.withValues(alpha: 0.16),
+                                          borderRadius: BorderRadius.circular(999),
+                                        ),
+                                        child: Text(
+                                          timeCheck.label,
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w800,
+                                            color: timeCheck.color,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 6),
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(999),
+                                    child: LinearProgressIndicator(
+                                      value: targetRatio,
+                                      minHeight: 5,
+                                      backgroundColor: timeCheck.color.withValues(alpha: 0.18),
+                                      valueColor: AlwaysStoppedAnimation<Color>(timeCheck.color),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                             if (isPlaying) ...[
                               const SizedBox(height: 10),

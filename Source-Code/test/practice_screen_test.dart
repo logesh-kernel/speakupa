@@ -114,6 +114,8 @@ void main() {
     expect(find.text('Your Recordings (1)'), findsOneWidget);
     expect(find.text('4/5 confidence'), findsOneWidget);
     expect(find.text('Slow down on point 2'), findsOneWidget);
+    expect(find.textContaining('Time check:'), findsOneWidget);
+    expect(find.byTooltip('Edit self-check'), findsOneWidget);
     expect(find.byTooltip('Play recording'), findsOneWidget);
 
     // Replay saved recording
