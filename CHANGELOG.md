@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8c1d1de] - 2026-12-31 10:50:57 IST
+
+- **Progression**: `8676659` --> `530e70a` --> `8c1d1de`
+- **Old Commit Hash**: `8676659` (changelog commit: `530e70a`)
+- **New Commit Hash**: `8c1d1de`
+- **Timestamp (IST)**: `2026-12-31 10:50:57 IST`
+- **Commit Message**: `feat(practice): add voice recording, replay, and 20s-5m countdown timers`
+
+### Progression Summary
+Built the Practice Studio with real microphone voice recording and replay using record, audioplayers, and path_provider (plus RECORD_AUDIO permission in AndroidManifest.xml).
+Added countdown timer presets (20s, 30s, 1 min, 2 min, 3 min, 5 min) with a color-coded progress ring, auto-stop save, and speaking prompt shuffler.
+Added a tactile filler-word counter and saved recordings list with live playback progress, duration/filler badges, and delete controls.
+Wired live practice minutes into the Home Dashboard and verified with flutter analyze (0 issues) and flutter test (5/5 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [8676659] - 2026-12-31 10:44:16 IST
 
 - **Progression**: `fcc8df7` --> `2413dfe` --> `8676659`
