@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [686117a] - 2026-12-31 11:54:18 IST
+
+- **Progression**: `fe02117` --> `0a219d1` --> `686117a`
+- **Old Commit Hash**: `fe02117` (changelog commit: `0a219d1`)
+- **New Commit Hash**: `686117a`
+- **Timestamp (IST)**: `2026-12-31 11:54:18 IST`
+- **Commit Message**: `feat(practice): trigger post-practice self-check sheet and save rating/note`
+
+### Progression Summary
+Opened SelfCheckSheet automatically after stopping a recording in PracticeScreen so users can rate confidence (1-5) and jot a 1-line note.
+Displayed saved confidence rating and italicized note directly under each recording take in Your Recordings.
+Wired onRecordingUpdated in SpeakUpApp to persist self-check edits immediately to LocalStorageService.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [fe02117] - 2026-12-31 11:54:02 IST
 
 - **Progression**: `4737b73` --> `5d35619` --> `fe02117`
