@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fcc8df7] - 2026-12-31 10:36:10 IST
+
+- **Progression**: `3b4a58a` --> `46e86fc` --> `fcc8df7`
+- **Old Commit Hash**: `3b4a58a` (changelog commit: `46e86fc`)
+- **New Commit Hash**: `fcc8df7`
+- **Timestamp (IST)**: `2026-12-31 10:36:10 IST`
+- **Commit Message**: `feat(ui): build SaaS-level SpeakUp home dashboard and 4-tab shell`
+
+### Progression Summary
+Built the accessible, SaaS-level SpeakUp Home Dashboard with a hero continue card, 3-card KPI strip, quick-practice grid, daily tip cycler, and 10-lesson path preview.
+Added Material 3 light and dark themes in app_theme.dart with an instant theme toggle in the Home header bar.
+Created shared 10-lesson preview data and matching Lessons, Practice, and Progress tab shells inside a 4-tab NavigationBar.
+Updated widget tests (4/4 passing) and verified zero analyzer issues with flutter analyze.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [3b4a58a] - 2026-12-31 10:18:02 IST
 
 - **Progression**: `a95a8d8` --> `3b4a58a`
