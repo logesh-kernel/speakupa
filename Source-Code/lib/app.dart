@@ -19,6 +19,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   int _selectedIndex = 0;
   final Set<int> _completedLessons = {};
   final Map<int, int> _quizScores = {};
+  int _totalPracticeSeconds = 0;
 
   void _toggleTheme() {
     setState(() {
@@ -48,6 +49,12 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     });
   }
 
+  void _addPracticeSeconds(int seconds) {
+    setState(() {
+      _totalPracticeSeconds += seconds;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = _themeMode == ThemeMode.dark;
@@ -57,6 +64,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
         isDarkMode: isDarkMode,
         completedLessonsCount: _completedLessons.length,
         totalLessonsCount: kAllLessons.length,
+        practiceMinutes: (_totalPracticeSeconds / 60).ceil(),
         onToggleTheme: _toggleTheme,
         onOpenLessons: () => _selectTab(1),
         onOpenPractice: () => _selectTab(2),
@@ -69,7 +77,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
         onQuizSubmitted: _recordQuizScore,
         onOpenPractice: () => _selectTab(2),
       ),
-      const PracticeScreen(),
+      PracticeScreen(onPracticeRecorded: _addPracticeSeconds),
       const ProgressScreen(),
     ];
 

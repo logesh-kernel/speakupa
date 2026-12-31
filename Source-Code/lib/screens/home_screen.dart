@@ -11,6 +11,7 @@ class HomeScreen extends StatefulWidget {
     required this.isDarkMode,
     required this.completedLessonsCount,
     required this.totalLessonsCount,
+    this.practiceMinutes = 0,
     required this.onToggleTheme,
     required this.onOpenLessons,
     required this.onOpenPractice,
@@ -20,6 +21,7 @@ class HomeScreen extends StatefulWidget {
   final bool isDarkMode;
   final int completedLessonsCount;
   final int totalLessonsCount;
+  final int practiceMinutes;
   final VoidCallback onToggleTheme;
   final VoidCallback onOpenLessons;
   final VoidCallback onOpenPractice;
@@ -32,8 +34,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _tipIndex = 0;
 
-  // Placeholder practice metrics wired to real storage in later milestones.
-  static const int _practiceMinutes = 0;
+  // Placeholder streak metric wired to persistent storage in a later milestone.
   static const int _streakDays = 0;
 
   void _nextTip() {
@@ -139,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Expanded(
                     child: _KpiTile(
                       label: 'Practice',
-                      value: '$_practiceMinutes min',
+                      value: '${widget.practiceMinutes} min',
                       caption: 'Total time',
                       icon: Icons.mic_rounded,
                       accentColor: AppTheme.accentTeal,
