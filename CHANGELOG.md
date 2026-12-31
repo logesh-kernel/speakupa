@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [005b45a] - 2026-12-31 12:49:27 IST
+
+- **Progression**: `72ba67e` --> `4350468` --> `005b45a`
+- **Old Commit Hash**: `72ba67e` (changelog commit: `4350468`)
+- **New Commit Hash**: `005b45a`
+- **Timestamp (IST)**: `2026-12-31 12:49:27 IST`
+- **Commit Message**: `chore(release): add SpeakUpa 1.0.0 APK and AAB release artifacts`
+
+### Progression Summary
+Committed release build artifacts apk/speakupa-1.0.0.apk (48.77 MB) and apk/speakupa-1.0.0.aab (48.59 MB) as explicitly requested.
+The APK includes the latest Settings World Record Tournament App info update (72ba67e).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__12-00-00.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [72ba67e] - 2026-12-31 12:41:13 IST
 
 - **Progression**: `2e3fa42` --> `6672e4e` --> `72ba67e`
