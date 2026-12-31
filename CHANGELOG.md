@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8983a17] - 2026-12-31 11:04:14 IST
+
+- **Progression**: `08a95f9` --> `8e5db39` --> `8983a17`
+- **Old Commit Hash**: `08a95f9` (changelog commit: `8e5db39`)
+- **New Commit Hash**: `8983a17`
+- **Timestamp (IST)**: `2026-12-31 11:04:14 IST`
+- **Commit Message**: `feat(progress): add mastery dashboard, milestones, 10-lesson list, and practice log`
+
+### Progression Summary
+Built the full ProgressScreen featuring a Speaking Mastery hero card with circular progress ring, practice time, takes saved, and average quiz score.
+Added 4 Core Category progress bars, a 6-badge Milestones grid (First Step through Stage Master), an All 10 Lessons checklist, and a Recent Practice Log.
+Polished the app shell with a hairline-bordered NavigationBar and wired live recordings, lesson completion, and quiz scores across all tabs.
+Verified with flutter analyze (0 issues) and flutter test (5/5 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [08a95f9] - 2026-12-31 10:56:14 IST
 
 - **Progression**: `8c1d1de` --> `e6b4f9f` --> `08a95f9`
