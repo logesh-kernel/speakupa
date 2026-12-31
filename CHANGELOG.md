@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8676659] - 2026-12-31 10:44:16 IST
+
+- **Progression**: `fcc8df7` --> `2413dfe` --> `8676659`
+- **Old Commit Hash**: `fcc8df7` (changelog commit: `2413dfe`)
+- **New Commit Hash**: `8676659`
+- **Timestamp (IST)**: `2026-12-31 10:44:16 IST`
+- **Commit Message**: `feat(lessons): add 4 core speaking categories, 10 full lessons, and lesson reader`
+
+### Progression Summary
+Organized the 10-lesson SpeakUp curriculum into 4 Core Speaking Categories: Confidence & Presence, Voice & Delivery, Structure & Slides, and Connection & Mastery.
+Added full Lesson data models and complete lesson content (objectives, bullets, Pro Tips, Do/Don't cards, practice exercises, and 2-question mini-quizzes).
+Built the filterable Lessons hub with category progress cards and the distraction-free LessonDetailScreen with instant quiz feedback and Mark Complete state.
+Wired live completion and quiz state across LessonsScreen and HomeScreen, verified with flutter analyze (0 issues) and flutter test (4/4 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__10-00-52.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+Screenshots were not captured in this checkpoint because Chrome remote debugging was unavailable.
+
+---
+
 ## [fcc8df7] - 2026-12-31 10:36:10 IST
 
 - **Progression**: `3b4a58a` --> `46e86fc` --> `fcc8df7`
