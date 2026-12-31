@@ -4,25 +4,34 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/practice_prompts.dart';
+import '../models/cue_card.dart';
 import '../models/practice_recording.dart';
 import '../services/voice_recorder_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cue_cards_panel.dart';
+import '../widgets/warmups_panel.dart';
+
+enum _PracticeStudioMode { record, cueCards, warmups }
 
 class PracticeScreen extends StatefulWidget {
   const PracticeScreen({
     super.key,
     this.backend,
     this.initialRecordings = const [],
+    this.initialCueCards,
     this.onPracticeRecorded,
     this.onRecordingAdded,
     this.onRecordingDeleted,
+    this.onCueCardsChanged,
   });
 
   final VoiceRecorderBackend? backend;
   final List<PracticeRecording> initialRecordings;
+  final List<CueCard>? initialCueCards;
   final ValueChanged<int>? onPracticeRecorded;
   final ValueChanged<PracticeRecording>? onRecordingAdded;
   final ValueChanged<String>? onRecordingDeleted;
+  final ValueChanged<List<CueCard>>? onCueCardsChanged;
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -30,6 +39,7 @@ class PracticeScreen extends StatefulWidget {
 
 class _PracticeScreenState extends State<PracticeScreen> {
   late final VoiceRecorderBackend _backend;
+  _PracticeStudioMode _mode = _PracticeStudioMode.record;
   StreamSubscription<Duration>? _positionSub;
   StreamSubscription<Duration>? _durationSub;
   StreamSubscription<void>? _completeSub;
@@ -313,13 +323,47 @@ class _PracticeScreenState extends State<PracticeScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Pick a timer, record your voice, and replay every take to improve.',
+                'Record takes, rehearse cue cards, and warm up before you speak.',
                 style: theme.textTheme.bodyLarge?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
 
+              // 3-Mode Studio Switcher
+              SegmentedButton<_PracticeStudioMode>(
+                segments: const [
+                  ButtonSegment(
+                    value: _PracticeStudioMode.record,
+                    icon: Icon(Icons.mic_rounded),
+                    label: Text('Record'),
+                  ),
+                  ButtonSegment(
+                    value: _PracticeStudioMode.cueCards,
+                    icon: Icon(Icons.style_outlined),
+                    label: Text('Cue Cards'),
+                  ),
+                  ButtonSegment(
+                    value: _PracticeStudioMode.warmups,
+                    icon: Icon(Icons.air_rounded),
+                    label: Text('Warmups'),
+                  ),
+                ],
+                selected: {_mode},
+                onSelectionChanged: _isRecording
+                    ? null
+                    : (selection) => setState(() => _mode = selection.first),
+              ),
+              const SizedBox(height: 20),
+
+              if (_mode == _PracticeStudioMode.cueCards)
+                CueCardsPanel(
+                  cards: widget.initialCueCards ?? kStarterCueCards,
+                  onCardsChanged: widget.onCueCardsChanged ?? (_) {},
+                )
+              else if (_mode == _PracticeStudioMode.warmups)
+                const WarmupsPanel()
+              else ...[
               // Prompt Card
               Container(
                 padding: const EdgeInsets.all(16),
@@ -773,6 +817,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
                     ),
                   );
                 }),
+              ],
             ],
           ),
         ),

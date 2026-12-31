@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/lessons_data.dart';
+import 'models/cue_card.dart';
 import 'models/practice_recording.dart';
 import 'screens/home_screen.dart';
 import 'screens/lessons_screen.dart';
@@ -30,6 +31,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
   late Set<int> _completedLessons;
   late Map<int, int> _quizScores;
   late List<PracticeRecording> _recordings;
+  late List<CueCard> _cueCards;
   late int _totalPracticeSeconds;
 
   @override
@@ -40,6 +42,7 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     _completedLessons = Set<int>.from(initial.completedLessons);
     _quizScores = Map<int, int>.from(initial.quizScores);
     _recordings = List<PracticeRecording>.from(initial.recordings);
+    _cueCards = List<CueCard>.from(initial.cueCards ?? kStarterCueCards);
     _totalPracticeSeconds = initial.totalPracticeSeconds;
   }
 
@@ -114,6 +117,13 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
     widget.storage?.saveRecordings(_recordings);
   }
 
+  void _updateCueCards(List<CueCard> cards) {
+    setState(() {
+      _cueCards = cards;
+    });
+    widget.storage?.saveCueCards(cards);
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDarkMode = _themeMode == ThemeMode.dark;
@@ -147,9 +157,11 @@ class _SpeakUpAppState extends State<SpeakUpApp> {
             ),
             PracticeScreen(
               initialRecordings: widget.initialState.recordings,
+              initialCueCards: _cueCards,
               onPracticeRecorded: _addPracticeSeconds,
               onRecordingAdded: _addRecording,
               onRecordingDeleted: _deleteRecording,
+              onCueCardsChanged: _updateCueCards,
             ),
             ProgressScreen(
               completedLessons: _completedLessons,

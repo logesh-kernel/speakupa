@@ -122,4 +122,76 @@ void main() {
     expect(find.text('Your Recordings (0)'), findsOneWidget);
     expect(find.text('No recordings yet'), findsOneWidget);
   });
+
+  testWidgets('Practice Studio Cue Cards mode steps through deck and adds a card', (tester) async {
+    final fake = _FakeVoiceRecorderBackend();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(body: PracticeScreen(backend: fake)),
+      ),
+    );
+
+    await tester.tap(find.text('Cue Cards'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Presentation Cue Cards'), findsOneWidget);
+    expect(find.text('Opening Hook'), findsWidgets);
+    expect(find.text('CARD 1 OF 3'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Next Card'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Next Card'));
+    await tester.pumpAndSettle();
+    expect(find.text('CARD 2 OF 3'), findsOneWidget);
+    expect(find.text('Core Point & Example'), findsWidgets);
+
+    await tester.ensureVisible(find.text('Add card'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add card'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).at(0), 'Key Demo Point');
+    await tester.enterText(find.byType(TextField).at(1), 'Show clear result');
+    await tester.tap(find.text('Save Card'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('CARD 4 OF 4'), findsOneWidget);
+    expect(find.text('Key Demo Point'), findsWidgets);
+  });
+
+  testWidgets('Practice Studio Warmups mode runs Box Breathing and lists drills', (tester) async {
+    final fake = _FakeVoiceRecorderBackend();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: Scaffold(body: PracticeScreen(backend: fake)),
+      ),
+    );
+
+    await tester.tap(find.text('Warmups'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Guided Warmups'), findsOneWidget);
+    expect(find.text('4-4-4-4 BOX BREATHING'), findsOneWidget);
+    expect(find.text('Start Breathing'), findsOneWidget);
+
+    await tester.tap(find.text('Start Breathing'));
+    await tester.pumpAndSettle();
+    expect(find.text('Inhale'), findsOneWidget);
+    expect(find.text('Stop Breathing'), findsOneWidget);
+
+    await tester.tap(find.text('Stop Breathing'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start Breathing'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Crisp Consonants'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Crisp Consonants'), findsOneWidget);
+  });
 }

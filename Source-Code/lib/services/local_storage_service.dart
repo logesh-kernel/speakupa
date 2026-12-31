@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/cue_card.dart';
 import '../models/practice_recording.dart';
 
 class PersistedAppState {
@@ -11,6 +12,7 @@ class PersistedAppState {
     this.quizScores = const {},
     this.totalPracticeSeconds = 0,
     this.recordings = const [],
+    this.cueCards,
   });
 
   final bool isDarkMode;
@@ -18,6 +20,7 @@ class PersistedAppState {
   final Map<int, int> quizScores;
   final int totalPracticeSeconds;
   final List<PracticeRecording> recordings;
+  final List<CueCard>? cueCards;
 }
 
 class LocalStorageService {
@@ -28,6 +31,7 @@ class LocalStorageService {
   static const String keyQuizScores = 'su_quiz_scores_v1';
   static const String keyPracticeSeconds = 'su_practice_seconds_v1';
   static const String keyRecordings = 'su_recordings_v1';
+  static const String keyCueCards = 'su_cue_cards_v1';
   static const String keySchemaVersion = 'su_schema_version';
   static const int currentSchemaVersion = 1;
 
@@ -88,12 +92,29 @@ class LocalStorageService {
       }
     }
 
+    List<CueCard>? cueCards;
+    final cueCardsJson = _prefs.getString(keyCueCards);
+    if (cueCardsJson != null && cueCardsJson.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(cueCardsJson);
+        if (decoded is List) {
+          cueCards = decoded
+              .whereType<Map<String, dynamic>>()
+              .map(CueCard.fromJson)
+              .toList();
+        }
+      } catch (_) {
+        // Fallback to starter cue cards if stored JSON is corrupted.
+      }
+    }
+
     return PersistedAppState(
       isDarkMode: isDarkMode,
       completedLessons: completedLessons,
       quizScores: quizScores,
       totalPracticeSeconds: totalPracticeSeconds < 0 ? 0 : totalPracticeSeconds,
       recordings: recordings,
+      cueCards: cueCards,
     );
   }
 
@@ -121,5 +142,10 @@ class LocalStorageService {
   Future<void> saveRecordings(List<PracticeRecording> recordings) async {
     final encoded = recordings.map((r) => r.toJson()).toList();
     await _prefs.setString(keyRecordings, jsonEncode(encoded));
+  }
+
+  Future<void> saveCueCards(List<CueCard> cueCards) async {
+    final encoded = cueCards.map((c) => c.toJson()).toList();
+    await _prefs.setString(keyCueCards, jsonEncode(encoded));
   }
 }
