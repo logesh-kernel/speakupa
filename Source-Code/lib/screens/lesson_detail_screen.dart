@@ -12,6 +12,7 @@ class LessonDetailScreen extends StatefulWidget {
     required this.onToggleComplete,
     required this.onQuizSubmitted,
     required this.onPracticeSkill,
+    this.onOpenNextLesson,
   });
 
   final Lesson lesson;
@@ -20,6 +21,7 @@ class LessonDetailScreen extends StatefulWidget {
   final VoidCallback onToggleComplete;
   final ValueChanged<int> onQuizSubmitted;
   final VoidCallback onPracticeSkill;
+  final VoidCallback? onOpenNextLesson;
 
   @override
   State<LessonDetailScreen> createState() => _LessonDetailScreenState();
@@ -429,6 +431,17 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                     style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
                   ),
                 ),
+                if (widget.onOpenNextLesson != null) ...[
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: widget.onOpenNextLesson,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(50),
+                    ),
+                    icon: const Icon(Icons.arrow_forward_rounded),
+                    label: Text('Next: Lesson ${lesson.number + 1}'),
+                  ),
+                ],
               ],
             ),
           ),

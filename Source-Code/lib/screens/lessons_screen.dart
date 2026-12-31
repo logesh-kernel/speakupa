@@ -29,6 +29,9 @@ class _LessonsScreenState extends State<LessonsScreen> {
   SpeakingCategory? _selectedCategory;
 
   void _openLesson(Lesson lesson) {
+    final nextIndex = kAllLessons.indexWhere((l) => l.number == lesson.number + 1);
+    final nextLesson = nextIndex != -1 ? kAllLessons[nextIndex] : null;
+
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => LessonDetailScreen(
@@ -41,6 +44,12 @@ class _LessonsScreenState extends State<LessonsScreen> {
             Navigator.of(context).pop();
             widget.onOpenPractice();
           },
+          onOpenNextLesson: nextLesson == null
+              ? null
+              : () {
+                  Navigator.of(context).pop();
+                  _openLesson(nextLesson);
+                },
         ),
       ),
     );
