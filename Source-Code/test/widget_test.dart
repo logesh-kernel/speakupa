@@ -107,10 +107,15 @@ void main() {
     expect(find.text('Your Progress'), findsOneWidget);
     expect(find.text('1 of 10 lessons completed'), findsWidgets);
 
+    final progressScrollable = find.descendant(
+      of: find.byType(ListView).last,
+      matching: find.byType(Scrollable),
+    ).first;
+
     await tester.scrollUntilVisible(
       find.text('First Step'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: progressScrollable,
     );
     expect(find.text('First Step'), findsOneWidget);
     expect(find.text('Voice Ready'), findsOneWidget);
@@ -119,14 +124,14 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('All 10 Lessons'),
       250,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: progressScrollable,
     );
     expect(find.text('All 10 Lessons'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Recent Practice Log'),
       350,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: progressScrollable,
     );
     expect(find.text('Recent Practice Log'), findsOneWidget);
     expect(find.text('No practice sessions yet'), findsOneWidget);
