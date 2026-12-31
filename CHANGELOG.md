@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [77fb933] - 2026-12-31 12:51:21 IST
+
+- **Progression**: `005b45a` --> `e8edd5c` --> `77fb933`
+- **Old Commit Hash**: `005b45a` (changelog commit: `e8edd5c`)
+- **New Commit Hash**: `77fb933`
+- **Timestamp (IST)**: `2026-12-31 12:51:21 IST`
+- **Commit Message**: `chore(logs): add keylogger session logs`
+
+### Progression Summary
+Committed the untracked session log files in setup/keylogger/Windows/logs/ as explicitly requested.
+Raw keylog contents were not read or exposed in this changelog entry.
+
+### Keylogger Report
+Keylogger session logs were committed directly under setup/keylogger/Windows/logs/.
+Raw log contents were not read or printed during this commit.
+
+---
+
 ## [005b45a] - 2026-12-31 12:49:27 IST
 
 - **Progression**: `72ba67e` --> `4350468` --> `005b45a`
