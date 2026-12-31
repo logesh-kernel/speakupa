@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9bdafcf] - 2026-12-31 12:11:15 IST
+
+- **Progression**: `5788627` --> `fb9fa09` --> `9bdafcf`
+- **Old Commit Hash**: `5788627` (changelog commit: `fb9fa09`)
+- **New Commit Hash**: `9bdafcf`
+- **Timestamp (IST)**: `2026-12-31 12:11:15 IST`
+- **Commit Message**: `docs(readme): add SpeakUpa overview, end-user workflow, and full feature guide`
+
+### Progression Summary
+Rewrote README.md completely for SpeakUpa with project overview, outcome, and offline privacy positioning.
+Added a visual Mermaid end-user workflow diagram and 7-step guide covering Home, Lessons, Warmups, Cue Cards, Recording, Time Check, Self-Check, and Progress.
+Documented all features, 4 core categories and 10 lessons, tech stack, folder structure, run/build commands, and verified test status (0 issues, 12/12 passing).
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__11-00-47.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [5788627] - 2026-12-31 12:06:40 IST
 
 - **Progression**: `2f92322` --> `ceb0d30` --> `5788627`
