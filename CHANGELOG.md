@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1cb5515] - 2026-12-31 12:01:16 IST
+
+- **Progression**: `c9caeb1` --> `ca8bff1` --> `1cb5515`
+- **Old Commit Hash**: `c9caeb1` (changelog commit: `ca8bff1`)
+- **New Commit Hash**: `1cb5515`
+- **Timestamp (IST)**: `2026-12-31 12:01:16 IST`
+- **Commit Message**: `test(ui): target ProgressScreen ListView scrollable to silence hit-test warning`
+
+### Progression Summary
+Updated widget_test.dart to target the ProgressScreen ListView scrollable instead of Scrollable.last (which hit the nested non-scrollable GridView).
+Verified flutter test passes 10/10 with zero warnings.
+
+### Keylogger Report
+Latest keylog file setup/keylogger/Windows/logs/2026-12-31__11-00-47.log exists in the logs folder (left untracked and excluded from the commit).
+Raw keylog contents were not read or exposed in this changelog entry.
+
+---
+
 ## [c9caeb1] - 2026-12-31 11:58:31 IST
 
 - **Progression**: `85ec221` --> `d8b6688` --> `c9caeb1`
